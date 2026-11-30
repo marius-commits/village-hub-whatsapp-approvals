@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Thank you · The Village Hub</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+  body{margin:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif;color:#24312b}
+  .wrap{max-width:520px;margin:40px auto;padding:0 14px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .top{background:#2f4a3c;padding:22px 28px;color:#fff}
+  .top small{display:block;color:#e7f0e4;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .top h1{margin:4px 0 0;font-size:21px}
+  .body{padding:26px 28px;font-size:16px;line-height:1.55}
+  .foot{padding:14px 28px;background:#f7f5f0;color:#7a867f;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+  <div class="top"><small>The Village Hub</small><h1 id="h">One moment… 🌿</h1></div>
+  <div class="body" id="b"><p>Saving your rating.</p>
+    <noscript><p>Please turn on JavaScript to send your rating, or simply reply to our email with a number from 1 to 5.</p></noscript>
+  </div>
+  <div class="foot">Stellenbosch · villagehub.co.za</div>
+</div></div>
+<script>
+(function(){
+  var API="https://lcrjcdlydlfrohtppmky.supabase.co/functions/v1/vh-rating-click";
+  var q=new URLSearchParams(location.search), t=q.get("t")||"", s=parseInt(q.get("s")||"",10);
+  var H=document.getElementById("h"), B=document.getElementById("b");
+  function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+  function thanks(d){
+    var n=d&&d.first_name?(", "+esc(d.first_name)):"";
+    if(d&&d.low){H.textContent="Thank you"+(d.first_name?", "+d.first_name:"")+" 🌿";
+      B.innerHTML="<p>Thank you so much for letting us know"+n+". We're sorry it wasn't perfect.</p><p>Christel will be in touch personally to hear how we can make it better.</p><p>Warmly,<br>Christel<br>The Village Hub</p>";}
+    else if(d&&d.already){H.textContent="Thank you"+(d.first_name?", "+d.first_name:"")+" 🌿";
+      B.innerHTML="<p>We've already got your rating. Thank you for taking the time!</p><p>Warmly,<br>Christel<br>The Village Hub</p>";}
+    else {H.textContent="Thank you"+(d&&d.first_name?", "+d.first_name:"")+"! 🤩";
+      B.innerHTML="<p>Thank you so much"+n+". We're so glad you enjoyed it, and we'd love to host you again soon. ☀️</p><p>Warmly,<br>Christel<br>The Village Hub</p>";}
+  }
+  if(!t||!(s>=1&&s<=5)){H.textContent="Thank you 🌿";B.innerHTML="<p>This rating link looks incomplete. You're welcome to reply to our email with a number from 1 to 5.</p>";return;}
+  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:t,s:s})})
+    .then(function(r){return r.json().catch(function(){return {};});})
+    .then(function(d){
+      if(d&&d.action==="redirect"&&d.url&&s>=4){H.textContent="Thank you! 🤩";B.innerHTML="<p>Taking you to Google…</p>";location.replace(d.url);return;}
+      if(d&&d.error&&!d.ok){H.textContent="Thank you 🌿";B.innerHTML="<p>We couldn't save that rating just now. You're welcome to reply to our email with a number from 1 to 5.</p>";return;}
+      thanks(d);
+    })
+    .catch(function(){H.textContent="Thank you 🌿";B.innerHTML="<p>We couldn't save that rating just now. You're welcome to reply to our email with a number from 1 to 5.</p>";});
+})();
+</script>
+</body>
+</html>
