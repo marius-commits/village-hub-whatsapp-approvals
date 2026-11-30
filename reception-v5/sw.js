@@ -1,4 +1,4 @@
-const CACHE='vh-tablet-v5-2';
+const CACHE='vh-tablet-v5-3';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(keys){

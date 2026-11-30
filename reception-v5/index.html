@@ -79,6 +79,14 @@ h1 em{font-style:normal;color:var(--accent)}
   background:#fff;border:.3vmin solid var(--line);color:var(--ink)}
 .chip b{color:var(--accent)}
 .note{font-size:clamp(14px,2vmin,30px);color:var(--ink2);margin-top:2vmin;line-height:1.3}
+.dropin-label{margin-top:2.2vmin;font-size:clamp(14px,2vmin,28px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.dropin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vmin;margin-top:1vmin}
+.drop{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;font-family:inherit;text-align:left;
+  background:var(--sage);color:#fff;border-radius:2vmin;padding:1.4vmin 1.8vmin 1.3vmin;
+  box-shadow:0 .8vmin 2.2vmin color-mix(in srgb,var(--sage) 36%,transparent);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.drop .k{display:block;font-size:clamp(13px,1.8vmin,26px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.drop .v{display:block;font-size:clamp(22px,3.5vmin,54px);font-weight:800;line-height:1.05;margin-top:.25vmin}
 
 /* QR */
 .qr{width:36vmin;background:#fff;border-radius:3vmin;padding:2.4vmin;text-align:center;
@@ -172,7 +180,7 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 @keyframes kbA{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2.2%,-1.2%,0)}}
 @keyframes kbB{from{transform:scale(1.12) translate3d(-1.4%,1%,0)}to{transform:scale(1.03) translate3d(1.6%,-1%,0)}}
 
-.slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .note,.slide .qr,.slide .badge,
+.slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .drop,.slide .dropin-label,.slide .note,.slide .qr,.slide .badge,
 .welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile{
   opacity:0;transform:translate3d(0,22px,0)
 }
@@ -190,6 +198,11 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 .slide.on .chips .chip:nth-child(2){animation-delay:.56s}
 .slide.on .chips .chip:nth-child(3){animation-delay:.64s}
 .slide.on .chips .chip:nth-child(4){animation-delay:.72s}
+.slide.on .dropin-label{animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards .44s}
+.slide.on .drop{animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.on .dropin .drop:nth-child(1){animation-delay:.48s}
+.slide.on .dropin .drop:nth-child(2){animation-delay:.56s}
+.slide.on .dropin .drop:nth-child(3){animation-delay:.64s}
 .slide.on .note{animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards .62s}
 .slide.on .qr{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .3s}
 .welcome.on .logo{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .05s}
@@ -205,7 +218,7 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 @keyframes rise{to{opacity:1;transform:none}}
 
 .slide.ready .eyebrow,.slide.ready h1,.slide.ready .lead,.slide.ready .card,.slide.ready .chip,
-.slide.ready .note,.slide.ready .badge,.welcome.ready .logo,.welcome.ready h1 span,
+.slide.ready .drop,.slide.ready .dropin-label,.slide.ready .note,.slide.ready .badge,.welcome.ready .logo,.welcome.ready h1 span,
 .welcome.ready .lead,.welcome.ready .hint,.welcome.ready .tile{
   animation:none;opacity:1;transform:none
 }
@@ -219,6 +232,8 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
 .card,.chip,.welcome .tile{transition:transform .25s ease,box-shadow .25s ease}
 .slide.ready .card:hover,.slide.ready .chip:hover{transform:translateY(-3px)}
+.slide.ready .drop:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 1.1vmin 2.6vmin color-mix(in srgb,var(--sage) 45%,transparent)}
+.slide.ready .drop:active{transform:scale(.97);filter:brightness(.98)}
 .welcome.ready .tile:hover{transform:scale(1.03)}
 .slide.ready .card:active,.slide.ready .chip:active,.welcome.ready .tile:active,.slide.ready .qr:active{transform:scale(.98)}
 .qr .cta{transition:filter .2s ease}
@@ -231,12 +246,12 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 @keyframes dotFill{to{transform:scaleX(1)}}
 
 @media (prefers-reduced-motion:reduce){
-  .slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .note,.slide .qr,.slide .badge,
+  .slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .drop,.slide .dropin-label,.slide .note,.slide .qr,.slide .badge,
   .welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile,
   .photo img.main,.welcome .tile img,.nav,.swipe-hint,.dot.on::after,.qr .cta,.bar{
     animation:none!important;transition:none!important
   }
-  .slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .note,.slide .qr,.slide .badge,
+  .slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .drop,.slide .dropin-label,.slide .note,.slide .qr,.slide .badge,
   .welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile,
   .photo img.main,.welcome .tile img{opacity:1!important;transform:none!important}
   .nav{transform:translateY(-50%)!important;opacity:.85}
@@ -321,8 +336,11 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
       <div class="row">
         <div class="info">
-          <div class="chips">
-            <span class="chip">Drop in: <b>R60</b>/hour, <b>R150</b> half day, <b>R250</b> full day</span>
+          <p class="dropin-label">Drop in</p>
+          <div class="dropin">
+            <button class="drop" type="button"><span class="k">1 hour</span><span class="v">R60</span></button>
+            <button class="drop" type="button"><span class="k">Half day</span><span class="v">R150</span></button>
+            <button class="drop" type="button"><span class="k">Full day</span><span class="v">R250</span></button>
           </div>
           <p class="note">See live availability and book yourself in. All prices excl VAT.</p>
         </div>
