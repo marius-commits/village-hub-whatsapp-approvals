@@ -1,0 +1,30 @@
+Village Hub reception tablet v2 prototype — image and type sources
+Not deployed. Local only, 30 Nov 2026.
+
+Fonts (self-hosted):
+- Fraunces and Inter variable woff2, from the box Google font collection (same families as villagehub.co.za)
+
+Logos:
+- assets/img/logo-wordmark.png — wordmark used on the live reception tablet (villagehub-reception.netlify.app/img/logo.png)
+- assets/img/logo.png and logo-white.png — square marks from /workspace/village-hub/photos-incoming/logos and the live site images/web
+
+Photographs used in the prototype (real photos only; AI-styled desk/boardroom PNGs were skipped):
+- Reception.jpg, The Foundry.jpg, Kitchen area.jpg, Office.jpg, Office 2.jpg, Offices.jpg
+  IMG_20260123_102021~2.jpg (lawn), IMG_20260123_102100~2.jpg (facade),
+  IMG_20260123_102159~2.jpg (lobby), IMG_20260123_102216~2.jpg (stairs)
+  from the Village Hub photo library (Google Drive folder 1Bb6Gir1UoRPJ5gfR_sOkNzzqFCCAHvov), local copies in /workspace/village-hub/photos/
+- Office 6: photos-incoming/A1/IMG_20261109_130631.jpg and _130641.jpg (Nov 2026 shoot)
+- Office 11: photos-incoming/A2/WhatsApp Image 2026-11-16 at 10.43.49.jpeg
+- Parking/arrival: photos-incoming/A6/WhatsApp Image 2026-11-16 at 10.53.55.jpeg
+- Village Stay room: photos-incoming/A8/room-1.jpeg
+- Live site web images (the-village-hub/images/web, also on villagehub.co.za):
+  reception-hub.jpg, foundry-front.jpg, village-stay-suite-1.jpg, village-stay-suite-2.jpg
+
+QR destinations:
+- review  https://g.page/r/CZOda7c0eiF9EBM/review
+- boardroom  https://www.villagehub.co.za/book-boardroom?utm_source=reception&utm_medium=qr&utm_campaign=reception-tablet-v2
+- desks  https://www.villagehub.co.za/hot-desk-stellenbosch?utm_source=reception&utm_medium=qr&utm_campaign=reception-tablet-v2
+- offices  https://www.villagehub.co.za/private-offices-stellenbosch?utm_source=reception&utm_medium=qr&utm_campaign=reception-tablet-v2
+- stay  https://book.nightsbridge.com/39429  (same target as the live tablet)
+- maps  Google Maps query for The Foundry, Sauvignon Street, Nooitgedacht Village, Stellenbosch
+- members  https://members.villagehub.co.za/  (Spacebring portal)
