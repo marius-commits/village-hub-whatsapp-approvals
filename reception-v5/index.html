@@ -119,23 +119,52 @@ body.home .foot{padding-left:6vmin}
 
 /* --- v5 motion, nav, review (same look; transforms/opacity only) --- */
 .nav{position:fixed;top:50%;transform:translateY(-50%);z-index:8;
-  width:6.4vmin;height:6.4vmin;min-width:52px;min-height:52px;padding:0;border:0;border-radius:50%;
-  background:rgba(255,255,255,.9);color:var(--ink);font-size:4.4vmin;line-height:1;font-family:inherit;font-weight:500;
-  box-shadow:0 1vmin 3vmin rgba(42,31,23,.16);cursor:pointer;display:grid;place-items:center;
-  transition:transform .25s ease,opacity .25s ease,box-shadow .25s ease;opacity:.7}
+  width:7.4vmin;height:7.4vmin;min-width:64px;min-height:64px;padding:0;border:0;border-radius:50%;
+  background:#fff;color:var(--ink);font-size:5vmin;line-height:1;font-family:inherit;font-weight:600;
+  border:.35vmin solid color-mix(in srgb,var(--accent) 45%,#fff);
+  box-shadow:0 1.2vmin 3.6vmin rgba(42,31,23,.22);cursor:pointer;display:grid;place-items:center;
+  transition:transform .25s ease,opacity .25s ease,box-shadow .25s ease,border-color .25s ease;opacity:.95}
 .nav:hover{opacity:1;transform:translateY(-50%) scale(1.06);box-shadow:0 1.2vmin 3.4vmin rgba(42,31,23,.22)}
 .nav:active{transform:translateY(-50%) scale(.96)}
 .nav.prev{left:1.2vmin}
 .nav.next{right:1.2vmin}
 body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 .foot-nav{display:flex;align-items:center;gap:2vmin;pointer-events:auto}
-.swipe-hint{font-size:clamp(13px,1.8vmin,26px);font-weight:600;color:var(--ink2);letter-spacing:.02em;
-  opacity:.65;white-space:nowrap;animation:hintFade 4.8s ease-in-out infinite}
-@keyframes hintFade{0%,100%{opacity:.4;transform:translateX(0)}50%{opacity:.9;transform:translateX(4px)}}
+.swipe-hint{position:fixed;right:3.2vmin;bottom:6.4vmin;z-index:9;
+  display:inline-flex;align-items:center;gap:1.2vmin;
+  background:var(--accent);color:#fff;border:0;cursor:pointer;
+  font-family:inherit;font-weight:800;letter-spacing:.03em;
+  font-size:clamp(16px,2.3vmin,34px);line-height:1;white-space:nowrap;
+  padding:1.35vmin 2.6vmin 1.35vmin 2.2vmin;border-radius:99px;
+  box-shadow:0 1.2vmin 3.4vmin color-mix(in srgb,var(--accent) 48%,transparent);
+  animation:hintPulse 2.2s ease-in-out infinite}
+.swipe-hint .hint-ico{display:inline-flex;align-items:center;gap:.15em;height:1.2em}
+.swipe-hint .hint-ico svg{width:1.35em;height:1.35em;display:block;flex:none;
+  animation:hintNudge 1.35s ease-in-out infinite}
+.swipe-hint:hover{filter:brightness(1.06)}
+.swipe-hint:active{transform:scale(.97)}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes hintNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(.45em)}}
 
-.photo img.main{will-change:transform}
-.slide.on .photo img.main{animation:kbA 18s ease-in-out forwards}
-.slide:nth-child(even).on .photo img.main{animation-name:kbB}
+.photo img.main,.photo img.shot{will-change:transform}
+.slide.on .photo:not(.swap) img.main{animation:kbA 18s ease-in-out forwards}
+.slide:nth-child(even).on .photo:not(.swap) img.main{animation-name:kbB}
+
+.photo.swap img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.15s ease;transform:scale(1.06)}
+.photo.swap img.shot.on{opacity:1}
+.photo.swap img.shot[data-room="boardroom"]{object-position:72% 80%}
+.photo.swap img.shot[data-room="chamber"]{object-position:58% 82%}
+.slide.on .photo.swap img.shot.on{animation:kbA 11s ease-in-out forwards}
+.slide.on .photo.swap img.shot.on[data-room="chamber"]{animation-name:kbB}
+
+.slide.ready .cards.paired .card{cursor:pointer;transition:transform .45s ease,box-shadow .45s ease,opacity .45s ease,filter .45s ease}
+.slide.ready .cards.paired .card.focus{
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 1.4vmin 3.4vmin color-mix(in srgb,var(--accent) 42%,transparent),0 0 0 .45vmin #fff,0 0 0 .8vmin var(--accent)
+}
+.slide.ready .cards.paired .card:not(.focus){opacity:.78;filter:saturate(.9)}
+.slide.ready .cards.paired .card:not(.focus):hover{opacity:.95;transform:translateY(-2px)}
 .welcome.on .tile:nth-child(1) img{animation:kbA 22s ease-in-out forwards}
 .welcome.on .tile:nth-child(2) img{animation:kbB 24s ease-in-out forwards}
 .welcome.on .tile:nth-child(3) img{animation:kbB 20s ease-in-out forwards}
@@ -211,13 +240,13 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
   .welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile,
   .photo img.main,.welcome .tile img{opacity:1!important;transform:none!important}
   .nav{transform:translateY(-50%)!important;opacity:.85}
-  .swipe-hint{opacity:.7!important}
+   .swipe-hint{opacity:1!important;animation:none!important;transform:none!important}
+  .swipe-hint .hint-ico svg{animation:none!important}
 }
 
 @media (orientation:portrait){
   .nav.prev{left:.8vmin}
   .nav.next{right:.8vmin}
-  .swipe-hint{display:none}
 }
 
 
@@ -308,16 +337,18 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
   <!-- 2 BOARDROOMS -->
   <section class="slide" data-accent="var(--sage)">
-    <div class="photo">
-      <img class="main" src="img/village-boardroom.jpg" alt="">
+    <div class="photo swap">
+      <img class="shot on" data-room="boardroom" src="img/village-boardroom.jpg" alt="The Village Boardroom, with orange-backed chairs">
+      <img class="shot" data-room="chamber" src="img/village-chamber.jpg" alt="The Village Chamber, with green chairs">
+      <div class="badge room-badge">Village Boardroom · 12 seats</div>
     </div>
     <div class="body">
       <div class="top"><span class="eyebrow"><i></i>Boardrooms</span><img class="logo-s" src="img/logo.png" alt=""></div>
       <h1>Book a <em>boardroom</em> in minutes</h1>
-      <p class="lead">Pick your time, see live availability, and you are booked.</p>
-      <div class="cards c2">
-        <div class="card hot"><div class="k">Village Boardroom<br>12 seats</div><div class="v">R390 <small>/hour</small></div></div>
-        <div class="card hot"><div class="k">Village Chamber<br>10 seats</div><div class="v">R350 <small>/hour</small></div></div>
+      <p class="lead">Pick your time, see live availability, and you are booked. Tap a room to see it.</p>
+      <div class="cards c2 paired">
+        <div class="card hot focus" data-room="boardroom"><div class="k">Village Boardroom<br>12 seats</div><div class="v">R390 <small>/hour</small></div></div>
+        <div class="card hot" data-room="chamber"><div class="k">Village Chamber<br>10 seats</div><div class="v">R350 <small>/hour</small></div></div>
       </div>
       <div class="row">
         <div class="info">
@@ -435,7 +466,18 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
 </div>
 
-<div class="foot"><span>Questions? Ask us at the front desk or WhatsApp 063 260 3513</span><div class="foot-nav"><span class="swipe-hint">Swipe for more</span><div class="dots" id="dots"></div></div></div>
+<div class="foot"><span>Questions? Ask us at the front desk or WhatsApp 063 260 3513</span><div class="foot-nav"><div class="dots" id="dots"></div></div>
+<button class="swipe-hint" type="button" aria-label="Swipe for more slides">
+  <span class="hint-ico" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 15.2V8.7c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6V14"/>
+      <path d="M14.2 14V7.6c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6V14"/>
+      <path d="M17.4 14.1V9.2c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v8.2c0 3.1-2 6.3-6.1 6.3-3.3 0-6-1.9-6-5.2v-5"/>
+      <path d="M20.6 16.4V13c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v4.6"/>
+    </svg>
+  </span>
+  Swipe for more
+</button></div>
 <button class="nav prev" type="button" aria-label="Previous slide">&#8249;</button>
 <button class="nav next" type="button" aria-label="Next slide">&#8250;</button>
 <div class="bar" id="bar"></div>
@@ -476,6 +518,7 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
     document.body.classList.toggle('home',i===0);
     clearTimeout(readyTimer);
     readyTimer=setTimeout(function(){slides[i].classList.add('ready')},900);
+    syncRooms(true);
   }
   function tick(){
     var p=Math.min(1,(Date.now()-start)/dur); bar.style.width=(p*100)+'%';
@@ -533,14 +576,62 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
   var loaded=Date.now();
   function maybeReload(){ if(Date.now()-loaded>3*3600*1000 && navigator.onLine) location.reload(); }
 
-  // Screenshot / deep-link: ?slide=0..5  (?shot=1 freezes autoplay)
+  var ROOM_MS=5500, roomTimer=null, roomFrozen=false;
+  function setRoom(slide, which){
+    if(!slide) return;
+    var shots=slide.querySelectorAll('.photo.swap img.shot');
+    if(!shots.length) return;
+    var name=which==='chamber'?'chamber':'boardroom';
+    shots.forEach(function(img){
+      var on=img.getAttribute('data-room')===name;
+      img.classList.toggle('on', on);
+      if(on){ img.style.animation='none'; void img.offsetWidth; img.style.animation=''; }
+    });
+    slide.querySelectorAll('.card[data-room]').forEach(function(c){
+      c.classList.toggle('focus', c.getAttribute('data-room')===name);
+    });
+    var badge=slide.querySelector('.room-badge');
+    if(badge) badge.textContent = name==='chamber' ? 'Village Chamber · 10 seats' : 'Village Boardroom · 12 seats';
+  }
+  function stopRooms(){ clearInterval(roomTimer); roomTimer=null; }
+  function startRooms(){
+    stopRooms();
+    var slide=slides[i];
+    if(roomFrozen || !slide || !slide.querySelector('.photo.swap')) return;
+    roomTimer=setInterval(function(){
+      var cur=slide.querySelector('.photo.swap img.shot.on');
+      var next=(cur && cur.getAttribute('data-room')==='boardroom')?'chamber':'boardroom';
+      setRoom(slide, next);
+    }, ROOM_MS);
+  }
+  function syncRooms(reset){
+    var slide=slides[i];
+    stopRooms();
+    if(!slide || !slide.querySelector('.photo.swap')) return;
+    if(reset && !roomFrozen) setRoom(slide, 'boardroom');
+    startRooms();
+  }
+
+  // Screenshot / deep-link: ?slide=0..5  (?shot=1 freezes autoplay)  (?room=boardroom|chamber)
   var q=new URLSearchParams(location.search);
   var startSlide=parseInt(q.get('slide'),10);
   if(!isNaN(startSlide)) i=((startSlide%slides.length)+slides.length)%slides.length;
-  if(q.get('shot')){ PAUSE_MS=SLIDE_MS=60*60*1000; }
+  if(q.get('shot')){ PAUSE_MS=SLIDE_MS=60*60*1000; roomFrozen=true; }
+  var startRoom=q.get('room');
 
   document.querySelector('.nav.prev').addEventListener('click',function(ev){ev.stopPropagation();go(i-1,true)});
   document.querySelector('.nav.next').addEventListener('click',function(ev){ev.stopPropagation();go(i+1,true)});
+  var hint=document.querySelector('.swipe-hint');
+  if(hint) hint.addEventListener('click',function(ev){ev.stopPropagation();go(i+1,true)});
+  document.querySelectorAll('.card[data-room]').forEach(function(c){
+    c.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var slide=c.closest('.slide');
+      setRoom(slide, c.getAttribute('data-room'));
+      startRooms();
+    });
+  });
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 
   var mx=null, dragging=false;
   document.addEventListener('mousedown',function(e){ if(e.button!==0)return; mx=e.clientX; dragging=false; });
@@ -558,6 +649,7 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
   },true);
 
   paint(SLIDE_MS); schedule(q.get('shot')?60*60*1000:SLIDE_MS);
+  if(startRoom){ var s=slides[i]; if(s) setRoom(s, startRoom); }
 })();
 </script>
 </body>
