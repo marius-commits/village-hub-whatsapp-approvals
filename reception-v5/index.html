@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>The Village Hub | Reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2A1F17; --ink2:#5C4A3C; --line:#EDE6DC; --cream:#FBF7F0;
+  --gold:#D99A1E; --sage:#6F8F3A; --terra:#C4532F; --brown:#7A4A22;
+  --accent:var(--gold);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;color:var(--ink);overflow:hidden;
+  font-family:Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.idle{cursor:none}
+
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:36% 64%;
+  opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+
+/* photo side */
+.photo{position:relative;overflow:hidden;margin:2.2vmin 0 2.2vmin 2.2vmin;border-radius:3vmin}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.slide.on .photo img.main{animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.photo .thumbs{position:absolute;left:2vmin;right:2vmin;bottom:2vmin;display:flex;gap:1.6vmin}
+.photo .thumbs img{position:relative;flex:1;height:15vh;border-radius:1.6vmin;border:.5vmin solid #fff;
+  box-shadow:0 1vmin 3vmin rgba(0,0,0,.25);transform:none;animation:none}
+.badge{position:absolute;top:2.4vmin;left:2.4vmin;background:var(--accent);color:#fff;font-weight:800;
+  font-size:clamp(20px,2.6vmin,40px);padding:1.2vmin 2.4vmin;border-radius:99px;box-shadow:0 1vmin 3vmin rgba(0,0,0,.25);letter-spacing:.02em}
+
+/* content side */
+.body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;column-gap:4vmin;align-content:start;padding:4vmin 4.5vmin 7vmin 4.5vmin;min-width:0}
+.body>.top{grid-column:1/-1}
+.body>*:not(.top){grid-column:1}
+.body .row,.body .offer-only,.body .std-only,.body .info{display:contents}
+.body .offer-only[hidden],.body .std-only[hidden]{display:none}
+.body .info>*,.body .offer-only>*,.body .std-only>*{grid-column:1}
+.body .qr{grid-column:2;grid-row:2/span 6;align-self:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:2vmin}
+.eyebrow{display:inline-flex;align-items:center;gap:1.2vmin;background:color-mix(in srgb,var(--accent) 14%,#fff);
+  color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.12em;
+  font-size:clamp(16px,2.2vmin,32px);padding:1.1vmin 2.2vmin;border-radius:99px}
+.eyebrow i{width:1.4vmin;height:1.4vmin;border-radius:50%;background:var(--accent)}
+.logo-s{height:7.5vmin;width:auto}
+h1{font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-top:2.6vmin;
+  font-size:clamp(36px,6.6vmin,110px)}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(20px,3.1vmin,48px);color:var(--ink2);margin-top:1.6vmin;font-weight:500;line-height:1.25}
+
+
+.cards{display:grid;gap:1.6vmin;margin-top:3vmin}
+.cards.c2{grid-template-columns:1fr 1fr}
+.cards.c3{grid-template-columns:1fr;gap:1.2vmin}
+.cards.c3 .card{display:flex;align-items:center;justify-content:space-between;padding:1.2vmin 2.4vmin}
+.cards.c3 .card .k{font-size:clamp(18px,3vmin,44px)}
+.cards.c3 .card .v{margin-top:0}
+.card{background:var(--cream);border:.25vmin solid var(--line);border-radius:2vmin;padding:1.8vmin 2.2vmin}
+.card .k{font-size:clamp(16px,2.3vmin,34px);font-weight:600;color:var(--ink2);line-height:1.15}
+.card .v{white-space:nowrap;font-size:clamp(28px,4.6vmin,72px);font-weight:800;line-height:1.05;margin-top:.4vmin;color:var(--ink)}
+.card .v small{font-size:.45em;font-weight:600;color:var(--ink2)}
+.card .was{font-size:clamp(14px,2vmin,28px);color:#9A8B7E;text-decoration:line-through;font-weight:500}
+.card.hot{background:var(--accent);border-color:var(--accent)}
+.card.hot .k,.card.hot .v,.card.hot .v small{color:#fff}
+.card.hot .was{color:rgba(255,255,255,.75)}
+
+.chips{display:flex;flex-wrap:wrap;gap:1.2vmin;margin-top:2.4vmin}
+.chip{font-size:clamp(16px,2.4vmin,36px);font-weight:600;padding:1vmin 2vmin;border-radius:99px;
+  background:#fff;border:.3vmin solid var(--line);color:var(--ink)}
+.chip b{color:var(--accent)}
+.note{font-size:clamp(14px,2vmin,30px);color:var(--ink2);margin-top:2vmin;line-height:1.3}
+
+/* QR */
+.qr{width:36vmin;background:#fff;border-radius:3vmin;padding:2.4vmin;text-align:center;
+  border:.6vmin solid var(--accent);box-shadow:0 2vmin 5vmin color-mix(in srgb,var(--accent) 30%,transparent)}
+.qr .code{width:100%;aspect-ratio:1;display:block}
+.qr .cta{margin-top:1.6vmin;background:var(--accent);color:#fff;font-weight:800;border-radius:1.6vmin;
+  font-size:clamp(18px,3vmin,46px);padding:1.4vmin 1vmin;line-height:1.1}
+.qr .sub{margin-top:1vmin;font-size:clamp(13px,1.8vmin,26px);color:var(--ink2);font-weight:600}
+.qr .arrow{font-size:clamp(14px,2vmin,30px);font-weight:700;color:var(--accent);margin-bottom:1vmin;letter-spacing:.06em;text-transform:uppercase}
+
+/* welcome */
+.welcome{grid-template-columns:1fr;background:#fff}
+.welcome .wrap{display:grid;grid-template-columns:1.05fr 1fr;height:100%}
+.welcome .left{display:flex;flex-direction:column;justify-content:center;padding:6vmin 6vmin}
+.welcome .left img.logo{width:30vmin;height:auto}
+.welcome h1{font-size:clamp(48px,10vmin,160px);margin-top:3vmin}
+.welcome h1 span{display:block}
+.welcome h1 span:nth-child(1){color:var(--gold)}
+.welcome h1 span:nth-child(2){color:var(--sage)}
+.welcome h1 span:nth-child(3){color:var(--terra)}
+.welcome .lead{margin-top:2.4vmin}
+.welcome .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.8vmin;padding:2.2vmin}
+.welcome .tile{position:relative;border-radius:3vmin;overflow:hidden;cursor:pointer}
+.welcome .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.welcome .tile span{position:absolute;left:1.6vmin;bottom:1.6vmin;color:#fff;font-weight:800;
+  font-size:clamp(18px,3.4vmin,52px);padding:.8vmin 2vmin;border-radius:99px}
+.t1 span{background:var(--gold)}.t2 span{background:var(--sage)}.t3 span{background:var(--brown)}.t4 span{background:var(--terra)}
+.welcome .hint{margin-top:3vmin;font-size:clamp(16px,2.4vmin,36px);color:var(--ink2);font-weight:600}
+
+/* footer */
+.foot{position:fixed;left:0;right:0;bottom:0;height:5.4vmin;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3vmin 0 calc(36% + 5vmin);font-size:clamp(13px,1.9vmin,28px);color:var(--ink2);font-weight:600;z-index:5;pointer-events:none}
+body.home .foot{padding-left:6vmin}
+.dots{display:flex;gap:1vmin;pointer-events:auto}
+.dot{width:1.6vmin;height:1.6vmin;border-radius:99px;background:#D9CFC3;transition:all .4s;cursor:pointer}
+.dot.on{width:5vmin;background:var(--accent)}
+.bar{position:fixed;left:0;bottom:0;height:.8vmin;background:var(--accent);width:0;z-index:6}
+
+/* --- v5 motion, nav, review (same look; transforms/opacity only) --- */
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:8;
+  width:6.4vmin;height:6.4vmin;min-width:52px;min-height:52px;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.9);color:var(--ink);font-size:4.4vmin;line-height:1;font-family:inherit;font-weight:500;
+  box-shadow:0 1vmin 3vmin rgba(42,31,23,.16);cursor:pointer;display:grid;place-items:center;
+  transition:transform .25s ease,opacity .25s ease,box-shadow .25s ease;opacity:.7}
+.nav:hover{opacity:1;transform:translateY(-50%) scale(1.06);box-shadow:0 1.2vmin 3.4vmin rgba(42,31,23,.22)}
+.nav:active{transform:translateY(-50%) scale(.96)}
+.nav.prev{left:1.2vmin}
+.nav.next{right:1.2vmin}
+body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
+.foot-nav{display:flex;align-items:center;gap:2vmin;pointer-events:auto}
+.swipe-hint{font-size:clamp(13px,1.8vmin,26px);font-weight:600;color:var(--ink2);letter-spacing:.02em;
+  opacity:.65;white-space:nowrap;animation:hintFade 4.8s ease-in-out infinite}
+@keyframes hintFade{0%,100%{opacity:.4;transform:translateX(0)}50%{opacity:.9;transform:translateX(4px)}}
+
+.photo img.main{will-change:transform}
+.slide.on .photo img.main{animation:kbA 18s ease-in-out forwards}
+.slide:nth-child(even).on .photo img.main{animation-name:kbB}
+.welcome.on .tile:nth-child(1) img{animation:kbA 22s ease-in-out forwards}
+.welcome.on .tile:nth-child(2) img{animation:kbB 24s ease-in-out forwards}
+.welcome.on .tile:nth-child(3) img{animation:kbB 20s ease-in-out forwards}
+.welcome.on .tile:nth-child(4) img{animation:kbA 26s ease-in-out forwards}
+@keyframes kbA{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2.2%,-1.2%,0)}}
+@keyframes kbB{from{transform:scale(1.12) translate3d(-1.4%,1%,0)}to{transform:scale(1.03) translate3d(1.6%,-1%,0)}}
+
+.slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .note,.slide .qr,.slide .badge,
+.welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile{
+  opacity:0;transform:translate3d(0,22px,0)
+}
+.slide.on .eyebrow{animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards .04s}
+.slide.on h1{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .12s}
+.slide.on .lead{animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards .2s}
+.slide.on .badge{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards .08s}
+.slide.on .card{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.on .cards .card:nth-child(1){animation-delay:.28s}
+.slide.on .cards .card:nth-child(2){animation-delay:.36s}
+.slide.on .cards .card:nth-child(3){animation-delay:.44s}
+.slide.on .cards .card:nth-child(4){animation-delay:.52s}
+.slide.on .chip{animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.on .chips .chip:nth-child(1){animation-delay:.48s}
+.slide.on .chips .chip:nth-child(2){animation-delay:.56s}
+.slide.on .chips .chip:nth-child(3){animation-delay:.64s}
+.slide.on .chips .chip:nth-child(4){animation-delay:.72s}
+.slide.on .note{animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards .62s}
+.slide.on .qr{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .3s}
+.welcome.on .logo{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .05s}
+.welcome.on h1 span:nth-child(1){animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards .12s}
+.welcome.on h1 span:nth-child(2){animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards .22s}
+.welcome.on h1 span:nth-child(3){animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards .32s}
+.welcome.on .lead{animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards .4s}
+.welcome.on .hint{animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards .5s}
+.welcome.on .tile:nth-child(1){animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .2s}
+.welcome.on .tile:nth-child(2){animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .3s}
+.welcome.on .tile:nth-child(3){animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .4s}
+.welcome.on .tile:nth-child(4){animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards .5s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.slide.ready .eyebrow,.slide.ready h1,.slide.ready .lead,.slide.ready .card,.slide.ready .chip,
+.slide.ready .note,.slide.ready .badge,.welcome.ready .logo,.welcome.ready h1 span,
+.welcome.ready .lead,.welcome.ready .hint,.welcome.ready .tile{
+  animation:none;opacity:1;transform:none
+}
+.slide.ready .qr{animation:qrGlow 2.8s ease-in-out infinite;opacity:1;transform:none}
+@keyframes qrGlow{
+  0%,100%{box-shadow:0 2vmin 5vmin color-mix(in srgb,var(--accent) 30%,transparent)}
+  50%{box-shadow:0 2.4vmin 6.2vmin color-mix(in srgb,var(--accent) 50%,transparent),0 0 0 .45vmin color-mix(in srgb,var(--accent) 42%,transparent)}
+}
+.slide.on .qr .cta,.slide.ready .qr .cta{animation:ctaPulse 2.2s ease-in-out 1s infinite}
+@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+.card,.chip,.welcome .tile{transition:transform .25s ease,box-shadow .25s ease}
+.slide.ready .card:hover,.slide.ready .chip:hover{transform:translateY(-3px)}
+.welcome.ready .tile:hover{transform:scale(1.03)}
+.slide.ready .card:active,.slide.ready .chip:active,.welcome.ready .tile:active,.slide.ready .qr:active{transform:scale(.98)}
+.qr .cta{transition:filter .2s ease}
+.qr .cta:hover{filter:brightness(1.06)}
+.qr .glogo{width:5.2vmin;height:5.2vmin;margin:0 auto 1vmin;display:block}
+
+.dot.on{position:relative;overflow:hidden}
+.dot.on::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.4);
+  transform:scaleX(0);transform-origin:left;animation:dotFill var(--slide-ms,15s) linear forwards}
+@keyframes dotFill{to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .note,.slide .qr,.slide .badge,
+  .welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile,
+  .photo img.main,.welcome .tile img,.nav,.swipe-hint,.dot.on::after,.qr .cta,.bar{
+    animation:none!important;transition:none!important
+  }
+  .slide .eyebrow,.slide h1,.slide .lead,.slide .card,.slide .chip,.slide .note,.slide .qr,.slide .badge,
+  .welcome .logo,.welcome h1 span,.welcome .lead,.welcome .hint,.welcome .tile,
+  .photo img.main,.welcome .tile img{opacity:1!important;transform:none!important}
+  .nav{transform:translateY(-50%)!important;opacity:.85}
+  .swipe-hint{opacity:.7!important}
+}
+
+@media (orientation:portrait){
+  .nav.prev{left:.8vmin}
+  .nav.next{right:.8vmin}
+  .swipe-hint{display:none}
+}
+
+
+/* portrait tablets */
+@media (orientation:portrait){
+  .slide{grid-template-columns:1fr;grid-template-rows:34% 66%}
+  .photo{margin:2.2vmin 2.2vmin 0 2.2vmin}
+  .photo .thumbs{display:none}
+  .body{padding:3.5vmin 5vmin 8vmin}
+  .slide{grid-template-rows:20% 80%}
+  .body{grid-template-columns:1fr;padding-top:3vmin}
+  .body .qr{grid-column:1;grid-row:auto;width:auto;justify-self:stretch;margin-top:2.4vmin;display:grid;grid-template-columns:30vmin 1fr;align-items:center;column-gap:3vmin;text-align:left;padding:2vmin}
+  .body .qr .code{grid-row:1/span 2;grid-column:1}
+  .body .qr .arrow,.body .qr .cta{grid-column:2;margin:0}
+  .body .qr .cta{text-align:center;margin-top:1.4vmin}
+  .foot{padding-left:5vmin}
+  .welcome .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+}
+</style>
+</head>
+<body class="home">
+<div class="deck" id="deck">
+
+  <!-- 0 WELCOME -->
+  <section class="slide welcome on" data-accent="var(--gold)">
+    <div class="wrap">
+      <div class="left">
+        <img class="logo" src="img/logo.png" alt="The Village Hub">
+        <h1><span>Work.</span><span>Meet.</span><span>Stay.</span></h1>
+        <p class="lead">Coworking desks, boardrooms, private offices and boutique suites at Nooitgedacht Village, Stellenbosch.</p>
+        <p class="hint">Tap a photo to find out more, or ask us at the front desk.</p>
+      </div>
+      <div class="mosaic">
+        <div class="tile t1" data-go="1"><img src="img/hotdesks-4.jpg" alt=""><span>Desks</span></div>
+        <div class="tile t2" data-go="2"><img src="img/village-boardroom.jpg" alt=""><span>Boardrooms</span></div>
+        <div class="tile t3" data-go="3"><img src="img/office.jpg" alt=""><span>Offices</span></div>
+        <div class="tile t4" data-go="4"><img src="img/village-stay-suite-1.jpg" alt=""><span>Village Stay</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 DESKS -->
+  <section class="slide" data-accent="var(--gold)">
+    <div class="photo">
+      <img class="main" src="img/hotdesks-1.jpg" alt="">
+      <div class="badge offer-only">50% OFF FOR 12 MONTHS</div>
+    </div>
+    <div class="body">
+      <div class="top"><span class="eyebrow"><i></i>Coworking desks</span><img class="logo-s" src="img/logo.png" alt=""></div>
+
+      <div class="offer-only">
+        <h1><em>50% off</em> desks for 12 months</h1>
+        <p class="lead">New members only. Just 12 spots. Sign up by 31 December.</p>
+        <div class="cards c2">
+          <div class="card hot"><div class="k">Any desk, unlimited</div><div class="v">R1,500 <small>/month</small></div><div class="was">was R3,000</div></div>
+          <div class="card hot"><div class="k">Dedicated desk</div><div class="v">R1,750 <small>/month</small></div><div class="was">was R3,500</div></div>
+          <div class="card"><div class="k">10 days a month</div><div class="v">R1,120 <small>/month</small></div><div class="was">was R1,600</div></div>
+          <div class="card"><div class="k">5 days a month</div><div class="v">R700 <small>/month</small></div><div class="was">was R1,000</div></div>
+        </div>
+      </div>
+
+      <div class="std-only" hidden>
+        <h1>Your desk at <em>The Village Hub</em></h1>
+        <p class="lead">Fibre Wi-Fi, coffee and a great crowd. Come for an hour or stay all month.</p>
+        <div class="cards c2">
+          <div class="card hot"><div class="k">Any desk, unlimited</div><div class="v">R3,000 <small>/month</small></div></div>
+          <div class="card hot"><div class="k">Dedicated desk</div><div class="v">R3,500 <small>/month</small></div></div>
+          <div class="card"><div class="k">10 days a month</div><div class="v">R1,600 <small>/month</small></div></div>
+          <div class="card"><div class="k">5 days a month</div><div class="v">R1,000 <small>/month</small></div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="info">
+          <div class="chips">
+            <span class="chip">Drop in: <b>R60</b>/hour, <b>R150</b> half day, <b>R250</b> full day</span>
+          </div>
+          <p class="note">See live availability and book yourself in. All prices excl VAT.</p>
+        </div>
+        <div class="qr">
+          <div class="arrow">Scan with your camera</div>
+          <img class="code" src="img/qr-desks.svg" alt="QR code to book a desk">
+          <div class="cta">Book your desk here</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 BOARDROOMS -->
+  <section class="slide" data-accent="var(--sage)">
+    <div class="photo">
+      <img class="main" src="img/village-boardroom.jpg" alt="">
+    </div>
+    <div class="body">
+      <div class="top"><span class="eyebrow"><i></i>Boardrooms</span><img class="logo-s" src="img/logo.png" alt=""></div>
+      <h1>Book a <em>boardroom</em> in minutes</h1>
+      <p class="lead">Pick your time, see live availability, and you are booked.</p>
+      <div class="cards c2">
+        <div class="card hot"><div class="k">Village Boardroom<br>12 seats</div><div class="v">R390 <small>/hour</small></div></div>
+        <div class="card hot"><div class="k">Village Chamber<br>10 seats</div><div class="v">R350 <small>/hour</small></div></div>
+      </div>
+      <div class="row">
+        <div class="info">
+          <div class="chips">
+            <span class="chip">Coffee, tea and water</span>
+            <span class="chip">Fibre Wi-Fi</span>
+            <span class="chip">Parking at the door</span>
+          </div>
+          <p class="note">Online booking Monday to Friday, 07:00 to 20:00. Evenings and Saturdays: ask at the front desk. Prices excl VAT.</p>
+        </div>
+        <div class="qr">
+          <div class="arrow">Scan with your camera</div>
+          <img class="code" src="img/qr-boardrooms.svg" alt="QR code to book a boardroom">
+          <div class="cta">Book your boardroom here</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 OFFICES -->
+  <section class="slide" data-accent="var(--brown)">
+    <div class="photo">
+      <img class="main" src="img/office.jpg" alt="">
+    </div>
+    <div class="body">
+      <div class="top"><span class="eyebrow"><i></i>Private offices</span><img class="logo-s" src="img/logo.png" alt=""></div>
+      <h1>A <em>private office</em> for your team</h1>
+      <p class="lead">Fully furnished. Move in and start working.</p>
+      <div class="cards c3">
+        <div class="card"><div class="k">2 seater</div><div class="v">R7,500 <small>/month</small></div></div>
+        <div class="card hot"><div class="k">4 seater</div><div class="v">R13,950 <small>/month</small></div></div>
+        <div class="card"><div class="k">6 seater</div><div class="v">R20,950 <small>/month</small></div></div>
+      </div>
+      <div class="row">
+        <div class="info">
+          <div class="chips">
+            <span class="chip">Wi-Fi and electricity included</span>
+            <span class="chip">Cleaning and coffee</span>
+            <span class="chip">24/7 secure access</span>
+            <span class="chip"><b>No</b> setup fees</span>
+          </div>
+          <p class="note">3-month minimum, then month to month. Subject to availability. Prices excl VAT.</p>
+        </div>
+        <div class="qr">
+          <div class="arrow">Scan with your camera</div>
+          <img class="code" src="img/qr-offices.svg" alt="QR code to enquire about an office">
+          <div class="cta">Enquire about an office</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 VILLAGE STAY -->
+  <section class="slide" data-accent="var(--terra)">
+    <div class="photo">
+      <img class="main" src="img/village-stay-suite-1.jpg" alt="">
+      <div class="badge">Guests get 20% off at the Hub</div>
+    </div>
+    <div class="body">
+      <div class="top"><span class="eyebrow"><i></i>Village Stay</span><img class="logo-s" src="img/logo.png" alt=""></div>
+      <h1>Stay right here <em>on the estate</em></h1>
+      <p class="lead">Five boutique suites, each sleeping two. Book a suite and work from the Hub.</p>
+      <div class="cards c2">
+        <div class="card"><div class="k">Beds</div><div class="v" style="font-size:clamp(24px,3.6vmin,56px);white-space:normal">King or twin</div></div>
+        <div class="card hot"><div class="k">Hub guests</div><div class="v" style="font-size:clamp(24px,3.6vmin,56px);white-space:normal">20% off desks and boardrooms</div></div>
+      </div>
+      <div class="row">
+        <div class="info">
+          <div class="chips">
+            <span class="chip">Kitchenette</span>
+            <span class="chip">Walk-in shower</span>
+            <span class="chip">Fibre Wi-Fi and smart TV</span>
+            <span class="chip">Free secure parking</span>
+          </div>
+          <p class="note">See live rates and book online. Questions: stay@villagehub.co.za or 087 822 0802.</p>
+        </div>
+        <div class="qr">
+          <div class="arrow">Scan with your camera</div>
+          <img class="code" src="img/qr-stay.svg" alt="QR code to book a suite">
+          <div class="cta">Book your stay here</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- 5 GOOGLE REVIEW -->
+    <section class="slide" data-accent="var(--gold)">
+      <div class="photo">
+        <img class="main" src="img/reception.jpg" alt="Reception at The Village Hub">
+      </div>
+      <div class="body">
+        <div class="top">
+          <span class="eyebrow"><i></i> Google reviews</span>
+          <img class="logo-s" src="img/logo.png" alt="">
+        </div>
+        <h1>Leave us a <em>Google review</em></h1>
+        <p class="lead">If you enjoyed your visit, a short review helps other people find the Hub.</p>
+        <div class="chips">
+          <span class="chip">Takes about ten seconds</span>
+          <span class="chip">Open the camera on your phone</span>
+        </div>
+        <div class="row">
+          <div class="info">
+            <p class="note">Thank you — it means a great deal to the team at the front desk.</p>
+          </div>
+          <div class="qr">
+            <img class="glogo" src="img/google-g.svg" alt="Google">
+            <div class="arrow">Scan with your camera</div>
+            <img class="code" src="img/qr-review.png" alt="QR code to leave a Google review">
+            <div class="cta">Scan the QR code to leave us a review</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</div>
+
+<div class="foot"><span>Questions? Ask us at the front desk or WhatsApp 063 260 3513</span><div class="foot-nav"><span class="swipe-hint">Swipe for more</span><div class="dots" id="dots"></div></div></div>
+<button class="nav prev" type="button" aria-label="Previous slide">&#8249;</button>
+<button class="nav next" type="button" aria-label="Next slide">&#8250;</button>
+<div class="bar" id="bar"></div>
+
+<script>
+(function(){
+  var SLIDE_MS=15000, PAUSE_MS=8000, OFFER_END=new Date('2027-01-01T00:00:00+02:00');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dots=document.getElementById('dots'), bar=document.getElementById('bar');
+  var i=0, timer=null, start=0, dur=SLIDE_MS, raf;
+
+  // Offer switches itself off after 31 Dec 2026
+  function applyOffer(){
+    var on=new Date()<OFFER_END;
+    document.querySelectorAll('.offer-only').forEach(function(e){e.hidden=!on});
+    document.querySelectorAll('.std-only').forEach(function(e){e.hidden=on});
+  }
+  applyOffer();
+
+  slides.forEach(function(s,n){var d=document.createElement('div');d.className='dot';d.onclick=function(ev){ev.stopPropagation();go(n,true)};dots.appendChild(d)});
+
+  var readyTimer;
+  function paint(ms){
+    var a=slides[i].getAttribute('data-accent');
+    document.documentElement.style.setProperty('--accent',a);
+    slides.forEach(function(s,n){
+      s.classList.toggle('on',n===i);
+      s.classList.remove('ready');
+    });
+    [].forEach.call(dots.children,function(d,n){
+      d.classList.remove('on');
+      if(n===i){
+        d.style.setProperty('--slide-ms',(ms||SLIDE_MS)+'ms');
+        void d.offsetWidth;
+        d.classList.add('on');
+      }
+    });
+    document.body.classList.toggle('home',i===0);
+    clearTimeout(readyTimer);
+    readyTimer=setTimeout(function(){slides[i].classList.add('ready')},900);
+  }
+  function tick(){
+    var p=Math.min(1,(Date.now()-start)/dur); bar.style.width=(p*100)+'%';
+    raf=requestAnimationFrame(tick);
+  }
+  function schedule(ms){
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    dur=ms; start=Date.now(); tick();
+    timer=setTimeout(function(){go(i+1)},ms);
+  }
+  function go(n,user){
+    i=(n+slides.length)%slides.length;
+    if(i===0 && !user){ applyOffer(); maybeReload(); }
+    var ms=user?PAUSE_MS:SLIDE_MS;
+    paint(ms); schedule(ms);
+  }
+
+  // Tap tiles on the welcome slide
+  document.querySelectorAll('[data-go]').forEach(function(t){
+    t.addEventListener('click',function(ev){ev.stopPropagation();go(+t.getAttribute('data-go'),true)});
+  });
+
+  // Swipe and tap
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>60) go(i+(dx<0?1:-1),true);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')go(i+1,true); if(e.key==='ArrowLeft')go(i-1,true);
+  });
+
+  // First tap goes full screen
+  document.addEventListener('click',function(){
+    var d=document.documentElement;
+    if(!document.fullscreenElement && d.requestFullscreen){d.requestFullscreen().catch(function(){})}
+    requestWake();
+  });
+
+  // Keep the screen awake
+  var lock=null;
+  function requestWake(){
+    if('wakeLock' in navigator && !lock){
+      navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})}).catch(function(){});
+    }
+  }
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')requestWake()});
+  requestWake();
+
+  // Hide the cursor when idle
+  var it; document.addEventListener('mousemove',function(){document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(function(){document.body.classList.add('idle')},3000)});
+
+  // Pick up new deploys: reload every 3 hours, only when back on the welcome slide and online
+  var loaded=Date.now();
+  function maybeReload(){ if(Date.now()-loaded>3*3600*1000 && navigator.onLine) location.reload(); }
+
+  // Screenshot / deep-link: ?slide=0..5  (?shot=1 freezes autoplay)
+  var q=new URLSearchParams(location.search);
+  var startSlide=parseInt(q.get('slide'),10);
+  if(!isNaN(startSlide)) i=((startSlide%slides.length)+slides.length)%slides.length;
+  if(q.get('shot')){ PAUSE_MS=SLIDE_MS=60*60*1000; }
+
+  document.querySelector('.nav.prev').addEventListener('click',function(ev){ev.stopPropagation();go(i-1,true)});
+  document.querySelector('.nav.next').addEventListener('click',function(ev){ev.stopPropagation();go(i+1,true)});
+
+  var mx=null, dragging=false;
+  document.addEventListener('mousedown',function(e){ if(e.button!==0)return; mx=e.clientX; dragging=false; });
+  document.addEventListener('mousemove',function(e){
+    if(mx===null)return;
+    if(Math.abs(e.clientX-mx)>16) dragging=true;
+  });
+  document.addEventListener('mouseup',function(e){
+    if(mx===null)return;
+    var dx=e.clientX-mx; mx=null;
+    if(Math.abs(dx)>60){ go(i+(dx<0?1:-1),true); }
+  });
+  document.addEventListener('click',function(e){
+    if(dragging){ e.preventDefault(); e.stopPropagation(); dragging=false; }
+  },true);
+
+  paint(SLIDE_MS); schedule(q.get('shot')?60*60*1000:SLIDE_MS);
+})();
+</script>
+</body>
+</html>
