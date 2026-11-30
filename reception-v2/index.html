@@ -42,31 +42,46 @@ img{display:block;max-width:100%;height:auto;object-fit:contain}
 @keyframes kbA{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-2.2%,-1.4%)}}
 @keyframes kbB{from{transform:scale(1.12) translate(-1.5%,-1%)}to{transform:scale(1.04) translate(1.2%,.8%)}}
 #attract .veil{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(16,11,8,.42) 0%,rgba(16,11,8,.10) 48%,rgba(16,11,8,.08) 100%),
-  linear-gradient(180deg,rgba(16,11,8,.22) 0%,transparent 36%,rgba(16,11,8,.58) 100%);
+  linear-gradient(90deg,rgba(16,11,8,.32) 0%,rgba(16,11,8,.06) 50%,rgba(16,11,8,.10) 100%),
+  linear-gradient(180deg,rgba(16,11,8,.32) 0%,transparent 22%,transparent 55%,rgba(16,11,8,.72) 78%);
   pointer-events:none}
 #attract .grain{position:absolute;inset:0;opacity:.07;pointer-events:none;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>")}
-#attract .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:4.2vmin 5vmin;z-index:2}
+#attract .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:3.4vmin 5vmin;z-index:2}
 #attract .brand{display:flex;align-items:center;gap:16px}
 #attract .brand img{width:auto;height:auto;max-width:64px;max-height:64px;object-fit:contain;object-position:left center;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 #attract .brand .name{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(22px,2.6vmin,32px);letter-spacing:-.02em;line-height:1;color:#fff}
-#attract .where{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.82)}
-#attract .stage{position:absolute;left:5vmin;right:5vmin;bottom:16.5vmin;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:4vmin}
-#attract h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(42px,6.4vmin,86px);line-height:.95;letter-spacing:-.03em;max-width:14ch;
-  text-shadow:0 10px 40px rgba(0,0,0,.35)}
-#attract h1 em{font-style:italic;color:#F3D48A}
-#attract .clockbox{text-align:right}
-#attract .clock{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(56px,8.5vmin,112px);line-height:1;letter-spacing:-.04em}
-#attract .date{margin-top:6px;font-size:18px;font-weight:500;color:rgba(255,255,255,.8)}
-#attract .cta{position:absolute;left:50%;bottom:5.2vmin;transform:translateX(-50%);z-index:3;
-  display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.35);color:#fff;padding:16px 28px;border-radius:999px;
-  font-weight:700;font-size:18px;letter-spacing:.04em;animation:pulse 2.4s ease-in-out infinite}
-#attract .cta i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(217,154,30,.8);animation:dot 2.4s ease-out infinite}
-@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.03)}}
-@keyframes dot{0%{box-shadow:0 0 0 0 rgba(217,154,30,.55)}100%{box-shadow:0 0 0 14px rgba(217,154,30,0)}}
-#attract .dots{position:absolute;left:5vmin;bottom:2.4vmin;display:flex;gap:8px;z-index:3}
+#attract .top-right{text-align:right}
+#attract .where{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.82)}
+#attract .clock{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(36px,5.2vmin,64px);line-height:1;letter-spacing:-.04em}
+#attract .date{margin-top:2px;font-size:15px;font-weight:500;color:rgba(255,255,255,.8)}
+
+#attract .cta{position:absolute;left:50%;bottom:34vmin;transform:translateX(-50%);z-index:4;
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  background:var(--gold);color:var(--ink);padding:22px 64px;border-radius:999px;min-width:420px;min-height:84px;
+  font-weight:800;font-size:32px;letter-spacing:.02em;
+  box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 0 8px rgba(217,154,30,.22);
+  animation:pulse 2.2s ease-in-out infinite}
+#attract .cta i{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 0 rgba(42,31,23,.45);animation:dot 2.2s ease-out infinite}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
+@keyframes dot{0%{box-shadow:0 0 0 0 rgba(42,31,23,.4)}100%{box-shadow:0 0 0 16px rgba(42,31,23,0)}}
+
+.benefit{position:absolute;left:4vmin;right:4vmin;bottom:3vmin;z-index:3;
+  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+  background:rgba(16,11,8,.78);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:20px 22px 20px 28px;
+  box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.benefit h2{font-family:Fraunces,Georgia,serif;font-weight:550;font-size:clamp(26px,3.6vmin,42px);letter-spacing:-.03em;line-height:1.1;margin-bottom:10px;text-shadow:0 6px 20px rgba(0,0,0,.25)}
+.benefit h2 em{font-style:italic;color:#F3D48A}
+.benefit ul{list-style:none;display:grid;gap:6px}
+.benefit li{font-size:clamp(16px,2.15vmin,24px);font-weight:500;line-height:1.25;color:rgba(255,255,255,.92);
+  padding-left:22px;position:relative}
+.benefit li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.benefit-qr{background:#fff;color:var(--ink);border-radius:22px;padding:12px 12px 10px;text-align:center;min-width:188px;
+  box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.benefit-qr img{width:168px;height:168px;object-fit:contain;margin:0 auto;image-rendering:pixelated}
+.benefit-qr .qlabel{margin-top:6px;font-size:13px;font-weight:800;line-height:1.2;max-width:168px}
+#attract .dots{position:absolute;left:5.4vmin;bottom:37vmin;display:flex;gap:8px;z-index:4;pointer-events:none}
 #attract .dots b{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);display:block;transition:.4s}
 #attract .dots b.on{width:28px;background:#fff}
 
@@ -75,21 +90,21 @@ img{display:block;max-width:100%;height:auto;object-fit:contain}
   transition:opacity .55s ease,transform .55s ease}
 body.mode-home #home{display:flex;opacity:1;transform:none}
 body.mode-home #attract{opacity:0;pointer-events:none;transition:opacity .5s ease}
-.shell{flex:1;display:grid;grid-template-columns:minmax(320px,38%) 1fr;gap:22px;padding:22px 22px 18px;min-height:0}
-.aside{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:28px 28px 22px;display:flex;flex-direction:column;min-height:0;box-shadow:var(--shadow)}
-/* Official lockup: tree mark at natural 1:1 + typographic name (same as villagehub.co.za) */
-.brand-lockup{display:flex;align-items:center;gap:14px;margin-bottom:22px;max-width:100%}
+.topbar{display:flex;align-items:center;padding:12px 22px 0;flex:none}
+.shell{flex:1;display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:18px;padding:12px 22px 12px;min-height:0}
+.aside{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:22px 24px 18px;display:flex;flex-direction:column;min-height:0;box-shadow:var(--shadow)}
+.brand-lockup{display:flex;align-items:center;gap:14px;margin-bottom:16px;max-width:100%}
 .brand-lockup img{width:auto;height:auto;max-width:64px;max-height:64px;object-fit:contain;object-position:center;flex:none}
 .brand-lockup .name{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(22px,2.4vmin,30px);letter-spacing:-.02em;line-height:1;color:var(--ink)}
 .greet{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.aside h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(32px,4.4vmin,52px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 14px}
-.liveclock{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.liveclock .t{font-family:Fraunces,Georgia,serif;font-size:clamp(42px,6vmin,72px);letter-spacing:-.04em;line-height:1}
+.aside h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(30px,4.1vmin,48px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 12px}
+.liveclock{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.liveclock .t{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,5.4vmin,64px);letter-spacing:-.04em;line-height:1}
 .liveclock .d{font-size:16px;color:var(--ink2);font-weight:500}
-.sched{background:var(--cream);border-radius:22px;padding:16px 16px 10px;border:1px solid var(--line);flex:1;min-height:0;overflow:auto}
+.sched{background:var(--cream);border-radius:22px;padding:14px 16px 8px;border:1px solid var(--line);flex:1;min-height:0;overflow:auto}
 .sched h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between;align-items:center}
 .sched h3 span{font-size:11px;letter-spacing:.08em;background:#efe4cf;color:var(--brown);padding:4px 8px;border-radius:99px;font-weight:700}
-.slot{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .slot:last-child{border-bottom:0}
 .slot .when{font-weight:700;min-width:7.6ch;color:var(--ink)}
 .slot .what{font-weight:600}
@@ -97,32 +112,43 @@ body.mode-home #attract{opacity:0;pointer-events:none;transition:opacity .5s eas
 .slot .tag{margin-left:auto;font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
 .slot .tag.open{background:#eef5e4;color:#3f5c1c;border-color:#d7e6c0}
 .slot .tag.busy{background:#f8eee4;color:#7a4a22;border-color:#ead4bc}
-.hours{margin-top:14px;font-size:14px;color:var(--ink2);line-height:1.45}
+.hours{margin-top:12px;font-size:13px;color:var(--ink2);line-height:1.45}
 
-.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1.15fr 1fr 1fr;gap:14px;min-height:0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1.15fr 1fr 1fr;gap:12px;min-height:0}
 .tile{position:relative;border:0;border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;color:#fff;
   min-height:88px;box-shadow:0 10px 28px rgba(42,31,23,.12);transform:translateZ(0);
   transition:transform .25s ease, box-shadow .25s ease}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px) scale(1.01);box-shadow:0 16px 36px rgba(42,31,23,.2);outline:none}
 .tile:active{transform:scale(.985)}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .tile .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,8,.05) 12%,rgba(16,11,8,.78) 100%)}
-.tile .copy{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
-.tile h3{font-family:Fraunces,Georgia,serif;font-weight:550;font-size:clamp(22px,2.8vmin,34px);letter-spacing:-.02em;line-height:1.05}
+.tile .copy{position:absolute;left:18px;right:18px;bottom:14px;z-index:1}
+.tile h3{font-family:Fraunces,Georgia,serif;font-weight:550;font-size:clamp(22px,2.6vmin,32px);letter-spacing:-.02em;line-height:1.05}
 .tile p{margin-top:4px;font-size:14px;font-weight:500;color:rgba(255,255,255,.86)}
-.tile.span2{grid-column:1 / span 2}
-.tile.tall{grid-row:1 / span 2}
-.tile.plain{color:var(--ink)}
-.tile.plain .shade{display:none}
-.tile.wifi{background:linear-gradient(160deg,#fff 0%,#f4efe6 100%);border:1px solid var(--line)}
-.tile.review{background:linear-gradient(160deg,#2A1F17 0%,#5a3d1c 100%);color:#fff}
-.tile.review h3{color:#F3D48A}
-.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);margin-bottom:8px}
-.tile.wifi .icon{background:rgba(217,154,30,.14);color:var(--gold)}
-.tile.review .icon{background:rgba(243,212,138,.16);color:#F3D48A}
+.tile.book{grid-column:1 / span 2}
+ .tile.book img.photo{object-position:center 60%}
+.tile.review{grid-column:3;grid-row:1 / span 2;background:#fff;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;padding:16px 16px 14px;box-shadow:0 10px 28px rgba(42,31,23,.12)}
+.tile.review .rev-top{display:flex;align-items:center;gap:10px;width:100%;flex:none}
+.tile.review .rev-top img.g{width:28px;height:28px;flex:none}
+.tile.review h3{color:var(--ink);font-size:clamp(20px,2.3vmin,28px)}
+.tile.review .qr-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;padding:8px 0}
+.tile.review .qr-wrap img{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;background:#fff;image-rendering:pixelated}
+.tile.review .rev-cap{flex:none;width:100%;text-align:center;font-size:15px;font-weight:650;line-height:1.25;color:var(--ink);padding:4px 4px 0}
+.tile.wifi{background:linear-gradient(160deg,#fff 0%,#f4efe6 100%);border:1px solid var(--line);color:var(--ink)}
+.tile.wifi .copy{position:relative;inset:auto;padding:20px 16px 14px;color:var(--ink)}
+.tile.wifi p{color:var(--ink2)}
+.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(217,154,30,.14);color:var(--gold);margin-bottom:8px;font-size:20px}
 
-.foot{display:flex;align-items:center;justify-content:space-between;padding:0 28px 14px;font-size:14px;color:var(--ink2);font-weight:500}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:0 28px 12px;font-size:14px;color:var(--ink2);font-weight:500}
 .foot b{color:var(--ink)}
+
+.back-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-width:148px;min-height:56px;padding:0 22px;border-radius:999px;cursor:pointer;
+  background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:800;font-size:18px;letter-spacing:.01em;
+  box-shadow:0 6px 16px rgba(42,31,23,.08)}
+.back-btn:active{transform:scale(.97)}
+.panel .back-btn{min-height:60px;min-width:160px;font-size:20px}
 
 /* ===== PANELS ===== */
 .backdrop{position:fixed;inset:0;background:rgba(16,11,8,.46);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -133,12 +159,10 @@ body.mode-home #attract{opacity:0;pointer-events:none;transition:opacity .5s eas
 .panel.on{display:flex;opacity:1;transform:none}
 .panel header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px 10px}
 .panel header h2{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vmin,44px);font-weight:550;letter-spacing:-.03em}
-.back{min-width:88px;min-height:56px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
-.back:active{transform:scale(.97)}
 .panel .body{flex:1;padding:8px 28px 28px;overflow:auto;display:grid;gap:20px;align-content:start}
 .split{display:grid;grid-template-columns:1.3fr .9fr;gap:22px;min-height:0}
 .hero-card{border-radius:28px;overflow:hidden;position:relative;min-height:280px}
-.hero-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;max-width:none}
 .hero-card .cap{position:absolute;left:18px;bottom:16px;color:#fff;font-family:Fraunces,Georgia,serif;font-size:24px;text-shadow:0 8px 20px rgba(0,0,0,.4)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
@@ -149,7 +173,7 @@ body.mode-home #attract{opacity:0;pointer-events:none;transition:opacity .5s eas
 .card.hot .k,.card.hot .v,.card.hot .v small{color:#fff}
 .note{color:var(--ink2);font-size:15px;line-height:1.45}
 .qrbox{background:#fff;border:2px solid var(--gold);border-radius:28px;padding:18px;text-align:center;box-shadow:0 12px 30px rgba(217,154,30,.18)}
-.qrbox img{width:min(240px,100%);margin:0 auto;aspect-ratio:1;object-fit:contain}
+.qrbox img{width:min(240px,100%);margin:0 auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
 .qrbox .cta{margin-top:12px;background:var(--gold);color:#fff;font-weight:800;border-radius:14px;padding:12px 10px;font-size:18px}
 .qrbox .sub{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink2)}
 .steps{display:grid;gap:10px}
@@ -157,20 +181,19 @@ body.mode-home #attract{opacity:0;pointer-events:none;transition:opacity .5s eas
 .step b{width:48px;height:48px;border-radius:14px;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:800}
 .carousel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .carousel figure{margin:0;border-radius:22px;overflow:hidden;background:#ddd;min-height:180px;position:relative}
-.carousel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.carousel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;max-width:none}
 .carousel figcaption{position:absolute;left:12px;bottom:12px;color:#fff;font-weight:700;font-size:16px;text-shadow:0 6px 16px rgba(0,0,0,.5)}
 .host{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .host .card{min-height:110px}
 
 @media (orientation:portrait){
   .shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .aside{max-height:38vh}
+  .aside{max-height:34vh}
   .grid{grid-template-columns:1fr 1fr;grid-template-rows:none}
-  .tile.span2,.tile.tall{grid-column:auto;grid-row:auto}
+  .tile.book,.tile.review{grid-column:auto;grid-row:auto}
   .split,.carousel,.host{grid-template-columns:1fr}
-  #attract .stage{flex-direction:column;align-items:flex-start}
-  #attract .clockbox{text-align:left}
-  #attract .cta{bottom:5vmin}
+  .benefit{grid-template-columns:1fr;text-align:left}
+  #attract .cta{bottom:auto;top:42%;min-width:70%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -189,20 +212,30 @@ body.idle #attract,body.idle #home{cursor:none}
       <img src="assets/img/logo-white.png" alt="">
       <span class="name">The Village Hub</span>
     </div>
-    <div class="where">Nooitgedacht Village · Stellenbosch</div>
-  </div>
-  <div class="stage">
-    <h1>Welcome to<br>The <em>Village Hub</em></h1>
-    <div class="clockbox">
+    <div class="top-right">
+      <div class="where">Nooitgedacht Village · Stellenbosch</div>
       <div class="clock" data-clock>00:00</div>
       <div class="date" data-date></div>
     </div>
   </div>
   <div class="cta"><i></i> Tap to start</div>
+  <div class="benefit">
+    <div>
+      <h2 id="attract-title">Welcome to The <em>Village Hub</em></h2>
+      <ul id="attract-bullets"></ul>
+    </div>
+    <div class="benefit-qr">
+      <img id="attract-qr" src="assets/qr/review.png" alt="QR code">
+      <div class="qlabel" id="attract-qr-label">Leave us a Google review</div>
+    </div>
+  </div>
   <div class="dots" id="attract-dots"></div>
 </section>
 
 <main id="home" aria-label="Reception home">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-to-attract>← Back</button>
+  </div>
   <div class="shell">
     <aside class="aside">
       <div class="brand-lockup">
@@ -226,63 +259,64 @@ body.idle #attract,body.idle #home{cursor:none}
     </aside>
 
     <div class="grid">
-      <button class="tile span2" data-open="book" type="button">
-        <img src="assets/img/stairs.jpg" alt="">
+      <button class="tile book" data-open="book" type="button">
+        <img class="photo" src="assets/img/boardroom.jpg" alt="">
         <div class="shade"></div>
         <div class="copy"><h3>Book a room</h3><p>Village Boardroom and Village Chamber, with live availability.</p></div>
       </button>
       <button class="tile review" data-open="review" type="button">
-        <div class="copy" style="position:relative;inset:auto;padding:22px 8px 8px 8px">
-          <div class="icon">★</div>
+        <div class="rev-top">
+          <img class="g" src="assets/img/google-g.svg" alt="">
           <h3>Leave a review</h3>
-          <p>Scan the QR and tell Google how your visit was.</p>
         </div>
+        <div class="qr-wrap">
+          <img src="assets/qr/review.png" alt="QR code to leave a Google review">
+        </div>
+        <div class="rev-cap">Scan the QR code to leave us a Google review</div>
       </button>
       <button class="tile" data-open="desks" type="button">
-        <img src="assets/img/reception-hub.jpg" alt="">
+        <img class="photo" src="assets/img/desks.jpg" alt="">
         <div class="shade"></div>
         <div class="copy"><h3>Find a desk</h3><p>Hour, day or monthly — 50% off for 12 months.</p></div>
       </button>
-      <button class="tile wifi plain" data-open="wifi" type="button">
-        <div class="copy" style="position:relative;inset:auto;padding:22px 8px 8px 8px;color:var(--ink)">
+      <button class="tile wifi" data-open="wifi" type="button">
+        <div class="copy">
           <div class="icon">📶</div>
           <h3>Wi-Fi help</h3>
-          <p style="color:var(--ink2)">How to get online. We never show the code here.</p>
+          <p>How to get online. We never show the code here.</p>
         </div>
       </button>
       <button class="tile" data-open="tour" type="button">
-        <img src="assets/img/foundry-hall.jpg" alt="">
+        <img class="photo" src="assets/img/foundry-hall.jpg" alt="">
         <div class="shade"></div>
         <div class="copy"><h3>Around the Hub</h3><p>Spaces, coffee, and the front desk team.</p></div>
       </button>
       <button class="tile" data-open="offices" type="button">
-        <img src="assets/img/office-lawn.jpg" alt="">
+        <img class="photo" src="assets/img/office-lawn.jpg" alt="">
         <div class="shade"></div>
         <div class="copy"><h3>Private offices</h3><p>2, 4 or 6 seats. Move in ready.</p></div>
       </button>
       <button class="tile" data-open="stay" type="button">
-        <img src="assets/img/stay-room.jpg" alt="">
+        <img class="photo" src="assets/img/stay-room.jpg" alt="">
         <div class="shade"></div>
         <div class="copy"><h3>Village Stay</h3><p>Sleep on the estate. Guests get 20% off.</p></div>
       </button>
-      <button class="tile" data-open="findus" type="button">
-        <img src="assets/img/parking.jpg" alt="">
-        <div class="shade"></div>
-        <div class="copy"><h3>Find us &amp; park</h3><p>First floor, The Foundry. Parking at the door.</p></div>
-      </button>
     </div>
   </div>
-  <div class="foot"><span>Questions? Ask us at the front desk or WhatsApp <b>063 260 3513</b></span><span>The Village Hub · Nooitgedacht Village</span></div>
+  <div class="foot">
+    <button class="back-btn" type="button" data-to-attract>← Back</button>
+    <span>Questions? Ask us at the front desk or WhatsApp <b>063 260 3513</b></span>
+  </div>
 </main>
 
 <div class="backdrop" id="backdrop"></div>
 
 <section class="panel" id="panel-book">
-  <header><h2>Book a boardroom</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Book a boardroom</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <div class="split">
       <div>
-        <div class="hero-card" style="height:240px"><img src="assets/img/stairs.jpg" alt="Stairs up to the meeting rooms"><div class="cap">Meet under the trusses</div></div>
+        <div class="hero-card" style="height:240px"><img src="assets/img/boardroom.jpg" alt="The Village Boardroom, with a long timber table and orange-backed chairs"><div class="cap">The Village Boardroom</div></div>
         <div class="cards" style="margin-top:14px">
           <div class="card hot"><div class="k">Village Boardroom · 12 seats</div><div class="v">R390 <small>/hour</small></div></div>
           <div class="card hot"><div class="k">Village Chamber · 10 seats</div><div class="v">R350 <small>/hour</small></div></div>
@@ -305,11 +339,12 @@ body.idle #attract,body.idle #home{cursor:none}
 </section>
 
 <section class="panel" id="panel-desks">
-  <header><h2>Find a desk</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Find a desk</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <div class="split">
       <div>
-        <p class="note" style="margin-bottom:14px"><b>50% off desks for 12 months</b> for new members. Just 12 spots, sign up by 31 December 2026.</p>
+        <div class="hero-card" style="height:180px"><img src="assets/img/desks.jpg" alt="The open coworking desk area"></div>
+        <p class="note" style="margin:14px 0"><b>50% off desks for 12 months</b> for new members. Just 12 spots, sign up by 31 December 2026.</p>
         <div class="cards">
           <div class="card hot"><div class="k">Any desk, unlimited</div><div class="v">R1,500 <small>/month</small></div></div>
           <div class="card hot"><div class="k">Dedicated desk</div><div class="v">R1,750 <small>/month</small></div></div>
@@ -328,7 +363,7 @@ body.idle #attract,body.idle #home{cursor:none}
 </section>
 
 <section class="panel" id="panel-wifi">
-  <header><h2>Wi-Fi help</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Wi-Fi help</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <p class="note">We keep today’s password off this screen so it stays with paying members and guests we have welcomed in.</p>
     <div class="steps">
@@ -340,7 +375,7 @@ body.idle #attract,body.idle #home{cursor:none}
 </section>
 
 <section class="panel" id="panel-review">
-  <header><h2>Leave a Google review</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Leave a Google review</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <div class="split">
       <div>
@@ -348,8 +383,9 @@ body.idle #attract,body.idle #home{cursor:none}
         <p class="note" style="margin-top:16px">Open the camera on your phone, point it at the code, and leave a rating when you are ready. Thank you — it means a great deal to the team.</p>
       </div>
       <div class="qrbox">
+        <img src="assets/img/google-g.svg" alt="" style="width:36px;height:36px;margin:0 auto 8px">
         <img src="assets/qr/review.png" alt="QR code for The Village Hub Google review">
-        <div class="cta">Scan to review</div>
+        <div class="cta">Scan the QR code to leave us a Google review</div>
         <div class="sub">Opens Google reviews for The Village Hub</div>
       </div>
     </div>
@@ -357,7 +393,7 @@ body.idle #attract,body.idle #home{cursor:none}
 </section>
 
 <section class="panel" id="panel-tour">
-  <header><h2>Around the Hub</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Around the Hub</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <div class="carousel">
       <figure><img src="assets/img/reception.jpg" alt="Reception and living wall"><figcaption>Reception</figcaption></figure>
@@ -383,7 +419,7 @@ body.idle #attract,body.idle #home{cursor:none}
 </section>
 
 <section class="panel" id="panel-offices">
-  <header><h2>Private offices</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Private offices</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <div class="split">
       <div>
@@ -405,7 +441,7 @@ body.idle #attract,body.idle #home{cursor:none}
 </section>
 
 <section class="panel" id="panel-stay">
-  <header><h2>Village Stay</h2><button class="back" type="button" data-close>Back</button></header>
+  <header><h2>Village Stay</h2><button class="back-btn" type="button" data-to-attract>← Back</button></header>
   <div class="body">
     <div class="split">
       <div>
@@ -425,42 +461,35 @@ body.idle #attract,body.idle #home{cursor:none}
   </div>
 </section>
 
-<section class="panel" id="panel-findus">
-  <header><h2>Find us &amp; park</h2><button class="back" type="button" data-close>Back</button></header>
-  <div class="body">
-    <div class="split">
-      <div>
-        <div class="hero-card" style="height:240px"><img src="assets/img/foundry-facade.jpg" alt="The Foundry Lifestyle Centre facade"><div class="cap">The Foundry, Nooitgedacht Village</div></div>
-        <div class="steps" style="margin-top:14px">
-          <div class="step"><b>1</b><div><strong>Drive in off the R304</strong><div class="note">Ten minutes from town, 15 from Somerset West. Follow signs to Nooitgedacht Village.</div></div></div>
-          <div class="step"><b>2</b><div><strong>Park at The Foundry</strong><div class="note">Free, secure parking at the door. The Hub is on the first floor, above The Village Table.</div></div></div>
-          <div class="step"><b>3</b><div><strong>Come up the stairs or lift</strong><div class="note">Reception is straight ahead, by the living wall. We will take it from there.</div></div></div>
-        </div>
-      </div>
-      <div class="qrbox">
-        <img src="assets/qr/maps.png" alt="QR code for Google Maps directions to The Foundry">
-        <div class="cta">Open in Maps</div>
-        <div class="sub">1st Floor, The Foundry, Sauvignon Street, Nooitgedacht Village, Stellenbosch, 7600</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <script>
 (function(){
   var TZ='Africa/Johannesburg';
-  var IDLE_MS=60000, SLIDE_MS=7000, RELOAD_MS=3*3600*1000;
+  var IDLE_MS=60000, SLIDE_MS=9000, RELOAD_MS=3*3600*1000;
   var SHOTS=[
-    {src:'assets/img/reception.jpg', alt:'Reception and living wall'},
-    {src:'assets/img/lawn.jpg', alt:'Lawn and picnic benches at The Foundry'},
-    {src:'assets/img/foundry-hall.jpg', alt:'The Foundry interior hall'},
-    {src:'assets/img/office-lawn.jpg', alt:'A private office looking onto the lawn'},
-    {src:'assets/img/kitchen.jpg', alt:'The member kitchen'},
-    {src:'assets/img/stairs.jpg', alt:'The staircase and a meeting room'},
-    {src:'assets/img/stay-room.jpg', alt:'A Village Stay suite'},
-    {src:'assets/img/parking.jpg', alt:'Arrival and parking at The Foundry'},
-    {src:'assets/img/office-6.jpg', alt:'A private office interior'},
-    {src:'assets/img/lobby.jpg', alt:'The ground-floor walk up to the Hub'}
+    {src:'assets/img/reception.jpg', alt:'Reception and living wall', focus:'center 40%',
+      title:'Welcome to The <em>Village Hub</em>',
+      bullets:['Fibre Wi-Fi and coffee, all day','24/7 access for members','Front desk here, 08:00 to 17:00'],
+      qr:'assets/qr/review.png', qrLabel:'Leave us a Google review', qrAlt:'QR code for a Google review'},
+    {src:'assets/img/desks.jpg', alt:'The open coworking desk area', focus:'center 58%',
+      title:'Your desk, on <em>your terms</em>',
+      bullets:['50% off desks for 12 months, until 31 Dec 2026','From R60 an hour, or R250 a day','Fibre, coffee and a great crowd'],
+      qr:'assets/qr/desks.png', qrLabel:'Book a desk', qrAlt:'QR code to book a desk'},
+    {src:'assets/img/boardroom.jpg', alt:'The Village Boardroom with orange-backed chairs', focus:'center 55%',
+      title:'Book a <em>boardroom</em> in minutes',
+      bullets:['Village Boardroom, 12 seats, R390 an hour','Village Chamber, 10 seats, R350 an hour','See live availability and book online'],
+      qr:'assets/qr/boardroom.png', qrLabel:'Book a boardroom', qrAlt:'QR code to book a boardroom'},
+    {src:'assets/img/office-lawn.jpg', alt:'A private office looking onto the lawn', focus:'center 60%',
+      title:'A private office for <em>your team</em>',
+      bullets:['2, 4 or 6 seats, move-in ready','Wi-Fi, cleaning and coffee included','24/7 secure access, no setup fees'],
+      qr:'assets/qr/offices.png', qrLabel:'Enquire about an office', qrAlt:'QR code to enquire about an office'},
+    {src:'assets/img/stay-room.jpg', alt:'A Village Stay suite', focus:'center 50%',
+      title:'Stay right here <em>on the estate</em>',
+      bullets:['Five boutique suites, king or twin','Guests get 20% off desks and boardrooms','Book online in a few minutes'],
+      qr:'assets/qr/stay.png', qrLabel:'Book a Village Stay suite', qrAlt:'QR code to book a Village Stay suite'},
+    {src:'assets/img/foundry-exterior.jpg', alt:'The Foundry Lifestyle Centre from outside', focus:'center 42%',
+      title:'Stellenbosch’s wine-estate <em>coworking</em>',
+      bullets:['First floor of The Foundry, Nooitgedacht Village','Free parking at the door','Ten minutes from town'],
+      qr:'assets/qr/review.png', qrLabel:'Leave us a Google review', qrAlt:'QR code for a Google review'}
   ];
   var attract=document.getElementById('attract');
   var shotsEl=document.getElementById('shots');
@@ -474,11 +503,25 @@ body.idle #attract,body.idle #home{cursor:none}
     var img=document.createElement('img');
     img.src=s.src; img.alt=s.alt; img.decoding='async';
     if(n===0) img.fetchPriority='high'; else img.loading='lazy';
+    if(s.focus) img.style.objectPosition=s.focus;
     d.appendChild(img); shotsEl.appendChild(d);
     var b=document.createElement('b'); if(n===0) b.className='on'; dotsEl.appendChild(b);
   });
   var shotNodes=[].slice.call(shotsEl.children);
   var dotNodes=[].slice.call(dotsEl.children);
+
+  function paintAttract(){
+    var s=SHOTS[i];
+    document.getElementById('attract-title').innerHTML=s.title;
+    document.getElementById('attract-bullets').innerHTML=s.bullets.map(function(b){return '<li>'+b+'</li>'}).join('');
+    var qr=document.getElementById('attract-qr');
+    qr.src=s.qr; qr.alt=s.qrAlt||s.qrLabel;
+    document.getElementById('attract-qr-label').textContent=s.qrLabel;
+    shotNodes.forEach(function(n,idx){n.classList.toggle('on',idx===i)});
+    dotNodes.forEach(function(n,idx){n.classList.toggle('on',idx===i)});
+    var img=shotNodes[i].querySelector('img');
+    img.style.animation='none'; void img.offsetWidth; img.style.animation='';
+  }
 
   function tickClock(){
     var now=new Date();
@@ -493,12 +536,8 @@ body.idle #attract,body.idle #home{cursor:none}
   tickClock(); setInterval(tickClock, 1000);
 
   function nextShot(){
-    shotNodes[i].classList.remove('on'); dotNodes[i].classList.remove('on');
     i=(i+1)%shotNodes.length;
-    shotNodes[i].classList.add('on'); dotNodes[i].classList.add('on');
-    // restart ken burns by retriggering animation
-    var img=shotNodes[i].querySelector('img');
-    img.style.animation='none'; void img.offsetWidth; img.style.animation='';
+    paintAttract();
   }
   function startSlides(){ stopSlides(); slideTimer=setInterval(nextShot, SLIDE_MS); }
   function stopSlides(){ if(slideTimer){ clearInterval(slideTimer); slideTimer=null; } }
@@ -541,12 +580,12 @@ body.idle #attract,body.idle #home{cursor:none}
   document.querySelectorAll('[data-open]').forEach(function(btn){
     btn.addEventListener('click', function(){ open(btn.getAttribute('data-open')); bumpIdle(); });
   });
-  document.querySelectorAll('[data-close]').forEach(function(btn){
-    btn.addEventListener('click', function(){ closePanel(); bumpIdle(); });
+  document.querySelectorAll('[data-to-attract]').forEach(function(btn){
+    btn.addEventListener('click', function(ev){ ev.stopPropagation(); showAttract(); bumpIdle(); });
   });
   backdrop.addEventListener('click', function(){ closePanel(); bumpIdle(); });
   document.addEventListener('keydown', function(e){
-    if(e.key==='Escape'){ if(openPanel) closePanel(); else if(mode==='home') showAttract(); }
+    if(e.key==='Escape'){ showAttract(); }
   });
   ['pointerdown','touchstart','keydown','mousemove'].forEach(function(ev){
     document.addEventListener(ev, bumpIdle, {passive:true});
@@ -570,17 +609,20 @@ body.idle #attract,body.idle #home{cursor:none}
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
 
+  paintAttract();
   startSlides();
   bumpIdle();
 
-  // Screenshot hooks: ?shot=attract or ?shot=home
-  var shot=new URLSearchParams(location.search).get('shot');
+  var params=new URLSearchParams(location.search);
+  var shot=params.get('shot');
+  var slide=params.get('slide');
+  if(slide!==null && slide!==''){ i=Math.max(0, Math.min(SHOTS.length-1, parseInt(slide,10)||0)); paintAttract(); }
   if(shot==='attract' || shot==='home'){
     document.documentElement.classList.add('shot');
     document.querySelectorAll('#attract .cta').forEach(function(el){el.style.animation='none'});
   }
   if(shot==='home'){ showHome(); stopSlides(); }
-  if(shot==='attract'){ showAttract(); stopSlides(); }
+  if(shot==='attract'){ showAttract(); stopSlides(); paintAttract(); }
 })();
 </script>
 </body>

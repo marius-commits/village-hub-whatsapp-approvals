@@ -1,16 +1,15 @@
-const CACHE='vh-tablet-v2-2';
+const CACHE='vh-tablet-v3-2';
 self.addEventListener('install', e=>{
   e.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     await cache.addAll([
       './','index.html',
       'assets/fonts/Fraunces-Variable.woff2','assets/fonts/Inter-Variable.woff2',
-      'assets/img/logo.png','assets/img/logo-white.png',
-      'assets/img/reception.jpg','assets/img/lawn.jpg','assets/img/foundry-hall.jpg','assets/img/office-lawn.jpg',
-      'assets/img/kitchen.jpg','assets/img/stairs.jpg','assets/img/stay-room.jpg','assets/img/parking.jpg',
-      'assets/img/office-6.jpg','assets/img/lobby.jpg','assets/img/reception-hub.jpg','assets/img/foundry-facade.jpg',
-      'assets/img/office-6b.jpg','assets/img/office-2.jpg','assets/img/offices.jpg','assets/img/office-11.jpg',
-      'assets/img/stay-suite.jpg','assets/img/stay-suite-2.jpg','assets/img/foundry-front.jpg',
+      'assets/img/logo.png','assets/img/logo-white.png','assets/img/google-g.svg',
+      'assets/img/reception.jpg','assets/img/desks.jpg','assets/img/boardroom.jpg',
+      'assets/img/office-lawn.jpg','assets/img/stay-room.jpg','assets/img/foundry-exterior.jpg',
+      'assets/img/kitchen.jpg','assets/img/foundry-hall.jpg','assets/img/office-6.jpg',
+      'assets/img/lawn.jpg','assets/img/stay-suite.jpg','assets/img/office-2.jpg',
       'assets/qr/review.png','assets/qr/boardroom.png','assets/qr/desks.png','assets/qr/offices.png',
       'assets/qr/stay.png','assets/qr/maps.png','assets/qr/members.png'
     ].map(u=>new Request(u,{cache:'reload'}))).catch(()=>{});

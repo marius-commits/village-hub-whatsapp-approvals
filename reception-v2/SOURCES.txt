@@ -1,30 +1,46 @@
-Village Hub reception tablet v2 prototype — image and type sources
-Not deployed. Local only, 30 Nov 2026.
+Village Hub reception tablet v3 — photo and QR sources
+Preview: https://marius-commits.github.io/village-hub-whatsapp-approvals/reception-v2/
+Do not use for the live Netlify tablet or the main website.
 
-Fonts (self-hosted):
-- Fraunces and Inter variable woff2, from the box Google font collection (same families as villagehub.co.za)
+HOME TILES
+- Book a room: assets/img/boardroom.jpg
+  Source: the-village-hub/images/web/village-boardroom.jpg
+  (same real photo as photos-incoming/A5/WhatsApp-Image-2026-06-27-at-11.32.19.jpeg)
+  Village Boardroom: long timber table, white chairs with orange/coral backs, hexagon wall art, TV.
+  Tight 16:10 crop of that official photo so the table and orange chairs read clearly
+  (the uncropped original is ceiling-heavy and was hidden by the attract dock).
+- Leave a review: no photo; official multicolour Google G (assets/img/google-g.svg)
+  and assets/qr/review.png → https://g.page/r/CZOda7c0eiF9EBM/review
+- Find a desk: assets/img/desks.jpg
+  Source: the-village-hub/images/web/hotdesks-1.jpg — official open coworking desk rows
+  (green dividers). Not the Foundry roof / open-area shot.
+- Wi-Fi help: typographic tile, no photo. Code is never shown on screen.
+- Around the Hub: assets/img/foundry-hall.jpg (unchanged from v2; real Foundry hall).
+- Private offices: assets/img/office-lawn.jpg (unchanged from v2; office looking onto the lawn).
+- Village Stay: assets/img/stay-room.jpg (unchanged from v2; a Village Stay suite).
+- Find us & park: removed.
 
-Logos:
-- assets/img/logo-wordmark.png — wordmark used on the live reception tablet (villagehub-reception.netlify.app/img/logo.png)
-- assets/img/logo.png and logo-white.png — square marks from /workspace/village-hub/photos-incoming/logos and the live site images/web
+ATTRACT SLIDES
+1. reception.jpg — reception and living wall (v2 photo, kept). QR: Google review.
+2. desks.jpg — same hotdesks-1 open desk area. QR: desks booking.
+3. boardroom.jpg — same Village Boardroom crop as the Book a room tile. QR: boardroom booking.
+4. office-lawn.jpg — private office onto the lawn. QR: offices enquiry.
+5. stay-room.jpg — Village Stay suite. QR: Nightsbridge stay booking.
+6. foundry-exterior.jpg — The Foundry Lifestyle Centre from outside
+   (source: the-village-hub/images/web/foundry-exterior.jpg). Replaces the
+   rooftop parking-lot / lawn aerial (parking.jpg), which is no longer used.
 
-Photographs used in the prototype (real photos only; AI-styled desk/boardroom PNGs were skipped):
-- Reception.jpg, The Foundry.jpg, Kitchen area.jpg, Office.jpg, Office 2.jpg, Offices.jpg
-  IMG_20260123_102021~2.jpg (lawn), IMG_20260123_102100~2.jpg (facade),
-  IMG_20260123_102159~2.jpg (lobby), IMG_20260123_102216~2.jpg (stairs)
-  from the Village Hub photo library (Google Drive folder 1Bb6Gir1UoRPJ5gfR_sOkNzzqFCCAHvov), local copies in /workspace/village-hub/photos/
-- Office 6: photos-incoming/A1/IMG_20261109_130631.jpg and _130641.jpg (Nov 2026 shoot)
-- Office 11: photos-incoming/A2/WhatsApp Image 2026-11-16 at 10.43.49.jpeg
-- Parking/arrival: photos-incoming/A6/WhatsApp Image 2026-11-16 at 10.53.55.jpeg
-- Village Stay room: photos-incoming/A8/room-1.jpeg
-- Live site web images (the-village-hub/images/web, also on villagehub.co.za):
-  reception-hub.jpg, foundry-front.jpg, village-stay-suite-1.jpg, village-stay-suite-2.jpg
+LOGOS
+- assets/img/logo.png and logo-white.png — official 256×256 tree mark from villagehub.co.za
+  /images/web/. Wordmark is typographic Fraunces “The Village Hub”, not a stacked raster.
 
-QR destinations:
-- review  https://g.page/r/CZOda7c0eiF9EBM/review
-- boardroom  https://www.villagehub.co.za/book-boardroom?utm_source=reception&utm_medium=qr&utm_campaign=reception-tablet-v2
-- desks  https://www.villagehub.co.za/hot-desk-stellenbosch?utm_source=reception&utm_medium=qr&utm_campaign=reception-tablet-v2
-- offices  https://www.villagehub.co.za/private-offices-stellenbosch?utm_source=reception&utm_medium=qr&utm_campaign=reception-tablet-v2
-- stay  https://book.nightsbridge.com/39429  (same target as the live tablet)
-- maps  Google Maps query for The Foundry, Sauvignon Street, Nooitgedacht Village, Stellenbosch
-- members  https://members.villagehub.co.za/  (Spacebring portal)
+QR CODES (utm_source=reception, utm_medium=qr, utm_campaign=reception-tablet)
+- desks:    https://www.villagehub.co.za/hot-desk-stellenbosch?...
+- boardroom:https://www.villagehub.co.za/book-boardroom?...
+- offices:  https://www.villagehub.co.za/private-offices-stellenbosch?...
+- stay:     https://book.nightsbridge.com/39429
+- review:   https://g.page/r/CZOda7c0eiF9EBM/review
+- members:  https://members.villagehub.co.za/
+- maps:     kept in assets but the Find us tile was removed, so unused on this build.
+
+Fonts: self-hosted Fraunces and Inter variable woff2.
