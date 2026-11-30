@@ -16,13 +16,15 @@
   .top h1{margin:4px 0 0;font-size:21px}
   .body{padding:26px 28px;font-size:16px;line-height:1.55}
   .foot{padding:14px 28px;background:#f7f5f0;color:#7a867f;font-size:12px}
+  .btn{display:inline-block;background:#2f4a3c;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
+  .btn:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
 <div class="wrap"><div class="card">
-  <div class="top"><small>The Village Hub</small><h1 id="h">One moment… 🌿</h1></div>
-  <div class="body" id="b"><p>Saving your rating.</p>
-    <noscript><p>Please turn on JavaScript, then tap your number in the email again.</p></noscript>
+  <div class="top"><small>The Village Hub</small><h1 id="h">Your rating 🌿</h1></div>
+  <div class="body" id="b">
+    <noscript><p>Please turn on JavaScript, then tap your number in the email again. Opening the link alone does not save a score.</p></noscript>
   </div>
   <div class="foot">Stellenbosch · villagehub.co.za</div>
 </div></div>
@@ -32,26 +34,37 @@
   var q=new URLSearchParams(location.search), t=q.get("t")||"", s=parseInt(q.get("s")||"",10);
   var H=document.getElementById("h"), B=document.getElementById("b");
   function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+  function paras(text){return String(text||"").split(/\n+/).map(function(p){return "<p>"+esc(p)+"</p>";}).join("");}
+  var SIGN="<p>Warm regards,<br>The Village Hub</p>";
   function thanks(d){
     var n=d&&d.first_name?(", "+esc(d.first_name)):"";
     if(d&&d.low){H.textContent="Thank you"+(d.first_name?", "+d.first_name:"")+" 🌿";
-      if(d.reply_text){B.innerHTML=esc(d.reply_text);}
-      else {B.innerHTML="<p>Thank you so much for your honest feedback"+n+". We're really sorry your visit wasn't perfect.</p><p>We'll be in touch soon to make it right. 🌿</p><p>Warm regards,<br>The Village Hub</p>";}}
-    else if(d&&d.unknown){H.textContent="Thank you 🌿";B.innerHTML="<p>Thank you so much for your feedback. We really appreciate it!</p><p>Warm regards,<br>The Village Hub</p>";}
+      if(d.reply_text){B.innerHTML=paras(d.reply_text);}
+      else {B.innerHTML="<p>Thank you so much for your honest feedback"+n+". We're really sorry your visit wasn't perfect.</p><p>We'll be in touch soon to make it right. 🌿</p>"+SIGN;}}
+    else if(d&&d.unknown){H.textContent="Thank you 🌿";B.innerHTML="<p>Thank you so much for your feedback. We really appreciate it!</p>"+SIGN;}
     else if(d&&d.already){H.textContent="Thank you"+(d.first_name?", "+d.first_name:"")+" 🌿";
-      B.innerHTML="<p>We've already got your rating. Thank you for taking the time!</p><p>Warm regards,<br>The Village Hub</p>";}
+      B.innerHTML="<p>We've already got your rating. Thank you for taking the time!</p>"+SIGN;}
+    else if(d&&d.scanner){H.textContent="Thank you 🌿";B.innerHTML="<p>Please tap the number that matches your visit, then tap confirm once.</p>"+SIGN;}
     else {H.textContent="Thank you"+(d&&d.first_name?", "+d.first_name:"")+"! 🤩";
-      B.innerHTML="<p>Thank you so much"+n+". We're so glad you enjoyed it, and we'd love to host you again soon. ☀️</p><p>Warm regards,<br>The Village Hub</p>";}
+      B.innerHTML="<p>Thank you so much"+n+". We're so glad you enjoyed it, and we'd love to host you again soon. ☀️</p>"+SIGN;}
   }
-  if(!t||!(s>=1&&s<=5)){H.textContent="Thank you 🌿";B.innerHTML="<p>This rating link looks incomplete. Please tap your number in the email again.</p><p>Warm regards,<br>The Village Hub</p>";return;}
-  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:t,s:s})})
-    .then(function(r){return r.json().catch(function(){return {};});})
-    .then(function(d){
-      if(d&&d.action==="redirect"&&d.url&&s>=4){H.textContent="Thank you! 🤩";B.innerHTML="<p>Taking you to Google…</p>";location.replace(d.url);return;}
-      if(!d||d.ok!==true){H.textContent="Thank you 🌿";B.innerHTML="<p>Sorry, that didn't go through. Please tap your number in the email again in a moment.</p><p>Warm regards,<br>The Village Hub</p>";return;}
-      thanks(d);
-    })
-    .catch(function(){H.textContent="Thank you 🌿";B.innerHTML="<p>Sorry, that didn't go through. Please tap your number in the email again in a moment.</p><p>Warm regards,<br>The Village Hub</p>";});
+  function post(){
+    H.textContent="One moment… 🌿"; B.innerHTML="<p>Saving your rating.</p>";
+    fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:t,s:s,confirm:true})})
+      .then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(d){
+        if(d&&d.action==="redirect"&&d.url&&s>=4){H.textContent="Thank you! 🤩";B.innerHTML="<p>Taking you to Google…</p>";location.replace(d.url);return;}
+        if(!d||d.ok!==true){H.textContent="Thank you 🌿";B.innerHTML="<p>Sorry, that didn't go through. Please tap your number in the email again in a moment.</p>"+SIGN;return;}
+        thanks(d);
+      })
+      .catch(function(){H.textContent="Thank you 🌿";B.innerHTML="<p>Sorry, that didn't go through. Please tap your number in the email again in a moment.</p>"+SIGN;});
+  }
+  if(!t||!(s>=1&&s<=5)){H.textContent="Thank you 🌿";B.innerHTML="<p>This rating link looks incomplete. Please tap your number in the email again.</p>"+SIGN;return;}
+  // GET only shows a confirm button. Opening or previewing the link does not record a score.
+  H.textContent="Confirm your rating";
+  B.innerHTML="<p>You chose <strong>"+s+"</strong> out of 5. Tap confirm to send it. This extra tap stops a preview of the email link from saving a score by accident.</p><p><button type=\"button\" class=\"btn\" id=\"go\">Confirm "+s+" / 5</button></p>";
+  var btn=document.getElementById("go");
+  if(btn) btn.addEventListener("click", function(){ btn.disabled=true; post(); }, {once:true});
 })();
 </script>
 </body>
