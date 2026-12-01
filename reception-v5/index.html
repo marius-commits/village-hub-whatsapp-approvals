@@ -40,7 +40,7 @@ body.idle{cursor:none}
   font-size:clamp(20px,2.6vmin,40px);padding:1.2vmin 2.4vmin;border-radius:99px;box-shadow:0 1vmin 3vmin rgba(0,0,0,.25);letter-spacing:.02em}
 
 /* content side */
-.body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;column-gap:4vmin;align-content:start;padding:4vmin 4.5vmin 7vmin 4.5vmin;min-width:0}
+.body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;column-gap:4vmin;align-content:start;padding:3.2vmin 4.5vmin 8vmin 5.2vmin;min-width:0}
 .body>.top{grid-column:1/-1}
 .body>*:not(.top){grid-column:1}
 .body .row,.body .offer-only,.body .std-only,.body .info{display:contents}
@@ -100,26 +100,28 @@ h1 em{font-style:normal;color:var(--accent)}
 /* welcome */
 .welcome{grid-template-columns:1fr;background:#fff}
 .welcome .wrap{display:grid;grid-template-columns:1.05fr 1fr;height:100%}
-.welcome .left{display:flex;flex-direction:column;justify-content:center;padding:6vmin 6vmin}
-.welcome .left img.logo{width:30vmin;height:auto}
-.welcome h1{font-size:clamp(48px,10vmin,160px);margin-top:3vmin}
+.welcome .left{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3vmin 3.5vmin 7.2vmin max(11vmin, 112px)}
+.welcome .left img.logo{width:32vmin;height:auto}
+.welcome h1{font-size:clamp(52px,10.8vmin,156px);margin-top:1.2vmin}
 .welcome h1 span{display:block}
 .welcome h1 span:nth-child(1){color:var(--gold)}
 .welcome h1 span:nth-child(2){color:var(--sage)}
 .welcome h1 span:nth-child(3){color:var(--terra)}
-.welcome .lead{margin-top:2.4vmin}
-.welcome .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.8vmin;padding:2.2vmin}
+.welcome .lead{margin-top:1.5vmin}
+.welcome .hint{margin-top:1.6vmin}
+.welcome .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.8vmin;padding:2.2vmin 2.2vmin 9.2vmin}
 .welcome .tile{position:relative;border-radius:3vmin;overflow:hidden;cursor:pointer}
 .welcome .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .welcome .tile span{position:absolute;left:1.6vmin;bottom:1.6vmin;color:#fff;font-weight:800;
   font-size:clamp(18px,3.4vmin,52px);padding:.8vmin 2vmin;border-radius:99px}
 .t1 span{background:var(--gold)}.t2 span{background:var(--sage)}.t3 span{background:var(--brown)}.t4 span{background:var(--terra)}
-.welcome .hint{margin-top:3vmin;font-size:clamp(16px,2.4vmin,36px);color:var(--ink2);font-weight:600}
+.welcome .hint{margin-top:1.6vmin;font-size:clamp(16px,2.2vmin,32px);color:var(--ink2);font-weight:600}
 
 /* footer */
-.foot{position:fixed;left:0;right:0;bottom:0;height:5.4vmin;display:flex;align-items:center;justify-content:space-between;
-  padding:0 3vmin 0 calc(36% + 5vmin);font-size:clamp(13px,1.9vmin,28px);color:var(--ink2);font-weight:600;z-index:5;pointer-events:none}
-body.home .foot{padding-left:6vmin}
+.foot{position:fixed;left:0;right:0;bottom:0;height:6.4vmin;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:2vmin;
+  padding:0 2.4vmin 0 calc(36% + 5vmin);font-size:clamp(13px,1.8vmin,26px);color:var(--ink2);font-weight:600;z-index:5;pointer-events:none;background:transparent}
+.foot>span{flex:1;min-width:0;padding-right:1.6vmin}
+body.home .foot{padding-left:5vmin;background:#fff}
 .dots{display:flex;gap:1vmin;pointer-events:auto}
 .dot{width:1.6vmin;height:1.6vmin;border-radius:99px;background:#D9CFC3;transition:all .4s;cursor:pointer}
 .dot.on{width:5vmin;background:var(--accent)}
@@ -136,14 +138,14 @@ body.home .foot{padding-left:6vmin}
 .nav:active{transform:translateY(-50%) scale(.96)}
 .nav.prev{left:1.2vmin}
 .nav.next{right:1.2vmin}
-body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
+body:not(.home) .nav.next{right:auto;left:calc(36% - max(7.4vmin, 64px) - 2.4vmin)}
 .foot-nav{display:flex;align-items:center;gap:2vmin;pointer-events:auto}
-.swipe-hint{position:fixed;right:3.2vmin;bottom:6.4vmin;z-index:9;
+.swipe-hint{position:relative;z-index:1;flex:none;
   display:inline-flex;align-items:center;gap:1.2vmin;
   background:var(--accent);color:#fff;border:0;cursor:pointer;
   font-family:inherit;font-weight:800;letter-spacing:.03em;
-  font-size:clamp(16px,2.3vmin,34px);line-height:1;white-space:nowrap;
-  padding:1.35vmin 2.6vmin 1.35vmin 2.2vmin;border-radius:99px;
+  font-size:clamp(13px,1.7vmin,24px);line-height:1;white-space:nowrap;
+  padding:.7vmin 1.5vmin .7vmin 1.2vmin;border-radius:99px;
   box-shadow:0 1.2vmin 3.4vmin color-mix(in srgb,var(--accent) 48%,transparent);
   animation:hintPulse 2.2s ease-in-out infinite}
 .swipe-hint .hint-ico{display:inline-flex;align-items:center;gap:.15em;height:1.2em}
@@ -279,7 +281,19 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
   .body .qr .cta{text-align:center;margin-top:1.4vmin}
   .foot{padding-left:5vmin}
   .welcome .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .welcome .mosaic{padding-bottom:11vmin}
 }
+
+/* Two landscape photos in the same left-hand frame. Review slide stays one photo. */
+.photo.pair{display:flex;flex-direction:column;justify-content:center;gap:1.5vmin;background:transparent;container-type:size}
+.photo.pair .frame{position:relative;min-height:0;border-radius:2.4vmin;overflow:hidden;flex:0 1 auto}
+.photo.pair .frame:first-child .badge{top:1.2vmin;bottom:auto}
+.photo.pair .frame:last-child .badge{top:auto;bottom:1.2vmin;left:1.4vmin}
+.photo.pair .frame img{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:calc((100cqh - 1.5vmin) / 2);
+  aspect-ratio:16/9;object-fit:cover;opacity:1}
+.photo.pair.swap .frame img.shot{opacity:1;transition:none}
+.photo.pair.swap .frame:has(img.shot.on){box-shadow:inset 0 0 0 .55vmin #fff, inset 0 0 0 1.05vmin var(--accent)}
+.slide.on .photo.pair.swap img.shot{animation:kbB 16s ease-in-out forwards}
 </style>
 </head>
 <body class="home">
@@ -305,9 +319,14 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
   <!-- 1 DESKS -->
   <section class="slide" data-accent="var(--gold)">
-    <div class="photo">
-      <img class="main" src="img/hotdesks-1.jpg" alt="">
-      <div class="badge offer-only">50% OFF FOR 12 MONTHS</div>
+    <div class="photo pair">
+      <div class="frame">
+        <img class="main" src="img/hotdesks-4.jpg" alt="Members at the hot desks">
+        <div class="badge offer-only">50% OFF FOR 12 MONTHS</div>
+      </div>
+      <div class="frame">
+        <img class="main" src="img/hotdesks-1.jpg" alt="The coworking floor, with lockers">
+      </div>
     </div>
     <div class="body">
       <div class="top"><span class="eyebrow"><i></i>Coworking desks</span><img class="logo-s" src="img/logo.png" alt=""></div>
@@ -355,10 +374,15 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
   <!-- 2 BOARDROOMS -->
   <section class="slide" data-accent="var(--sage)">
-    <div class="photo swap">
-      <img class="shot on" data-room="boardroom" src="img/village-boardroom.jpg" alt="The Village Boardroom, with orange-backed chairs">
-      <img class="shot" data-room="chamber" src="img/village-chamber.jpg" alt="The Village Chamber, with green chairs">
-      <div class="badge room-badge">Village Boardroom · 12 seats</div>
+    <div class="photo pair swap">
+      <div class="frame">
+        <img class="shot on" data-room="boardroom" src="img/village-boardroom.jpg" alt="The Village Boardroom, with orange-backed chairs">
+        <div class="badge">Village Boardroom · 12 seats</div>
+      </div>
+      <div class="frame">
+        <img class="shot" data-room="chamber" src="img/village-chamber.jpg" alt="The Village Chamber, with green chairs">
+        <div class="badge">Village Chamber · 10 seats</div>
+      </div>
     </div>
     <div class="body">
       <div class="top"><span class="eyebrow"><i></i>Boardrooms</span><img class="logo-s" src="img/logo.png" alt=""></div>
@@ -388,8 +412,9 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
   <!-- 3 OFFICES -->
   <section class="slide" data-accent="var(--brown)">
-    <div class="photo">
-      <img class="main" src="img/office.jpg" alt="">
+    <div class="photo pair">
+      <div class="frame"><img class="main" src="img/office.jpg" alt="A private office looking onto the green"></div>
+      <div class="frame"><img class="main" src="img/office-2.jpg" alt="A second private office facing the arched window"></div>
     </div>
     <div class="body">
       <div class="top"><span class="eyebrow"><i></i>Private offices</span><img class="logo-s" src="img/logo.png" alt=""></div>
@@ -421,9 +446,12 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
   <!-- 4 VILLAGE STAY -->
   <section class="slide" data-accent="var(--terra)">
-    <div class="photo">
-      <img class="main" src="img/village-stay-suite-1.jpg" alt="">
-      <div class="badge">Guests get 20% off at the Hub</div>
+    <div class="photo pair">
+      <div class="frame">
+        <img class="main" src="img/village-stay-suite-1.jpg" alt="A Village Stay suite with a kitchenette">
+        <div class="badge">Guests get 20% off at the Hub</div>
+      </div>
+      <div class="frame"><img class="main" src="img/village-stay-suite-2.jpg" alt="A second Village Stay suite"></div>
     </div>
     <div class="body">
       <div class="top"><span class="eyebrow"><i></i>Village Stay</span><img class="logo-s" src="img/logo.png" alt=""></div>
@@ -484,7 +512,7 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
 
 </div>
 
-<div class="foot"><span>Questions? Ask us at the front desk or WhatsApp 063 260 3513</span><div class="foot-nav"><div class="dots" id="dots"></div></div>
+<div class="foot"><span>Questions? Ask us at the front desk or WhatsApp 063 260 3513</span><div class="foot-nav">
 <button class="swipe-hint" type="button" aria-label="Swipe for more slides">
   <span class="hint-ico" aria-hidden="true">
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -495,7 +523,8 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
     </svg>
   </span>
   Swipe for more
-</button></div>
+</button>
+<div class="dots" id="dots"></div></div></div>
 <button class="nav prev" type="button" aria-label="Previous slide">&#8249;</button>
 <button class="nav next" type="button" aria-label="Next slide">&#8250;</button>
 <div class="bar" id="bar"></div>
@@ -649,7 +678,15 @@ body:not(.home) .nav.next{right:auto;left:calc(36% - 4.4vmin)}
       startRooms();
     });
   });
-  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js');
+    navigator.serviceWorker.addEventListener('message',function(e){
+      if(e.data && e.data.type==='V5_LIVE_RELOAD' && !sessionStorage.getItem('vhV5Live')){
+        sessionStorage.setItem('vhV5Live','1');
+        location.reload();
+      }
+    });
+  }
 
   var mx=null, dragging=false;
   document.addEventListener('mousedown',function(e){ if(e.button!==0)return; mx=e.clientX; dragging=false; });
